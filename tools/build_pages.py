@@ -91,6 +91,17 @@ cta = lambda head, sub: sec(wide(h(2, head, True) + p(sub, "line") + btn("Start 
 hero = lambda e, t, s, b=None: sec(wide(eb(e) + h(1, t) + p(s) + (btn(*b) if b else "")))
 small = lambda t: p(t, s="medium")
 
+
+def testimonial(text, who, role):
+    return (f'<!-- wp:group {{"align":"wide","className":"h365-testimonial","layout":{{"type":"constrained","contentSize":"820px"}}}} --><div class="wp-block-group alignwide h365-testimonial">'
+            + eb("What clients say")
+            + f'<!-- wp:quote {{"className":"h365-quote"}} --><blockquote class="wp-block-quote h365-quote"><!-- wp:paragraph --><p>{text}</p><!-- /wp:paragraph --><cite><strong>{who}</strong><br>{role}</cite></blockquote><!-- /wp:quote -->'
+            + '</div><!-- /wp:group -->')
+
+
+LYNSEY = testimonial("Love my new website, easy to upload and change my photographs and the site is a lot faster than my old website. Hosts365 were great to work with, understood the project and nothing was too much trouble, and I am picky, as they would agree :) Thanks so much, I love it.",
+                     "Lynsey", "Linter Interiors, Wynyard")
+
 pages = {}
 
 pages["business"] = (
@@ -124,6 +135,7 @@ pages["home-personal"] = (
     + sec(wide(h(2, "Everything taken care of") + p("You get a finished website, not a box of parts. Every site comes with the essentials, and we stay on hand once it's live.")
                + ul(["Designed for you, not from a template", "Looks great on phones, tablets and computers", "Contact forms and enquiry emails set up",
                      "Found on Google with the basics done right", "Secure UK hosting, updates and backups", "Changes made for you when you need them"])))
+    + sec(LYNSEY, "mist")
     + cta("Ready for a website you're proud of?", "Tell us a bit about it and we'll come back with ideas, no obligation.")
 )
 
@@ -154,6 +166,7 @@ def case(tag, title, summary, key, link):
     return card(img(key) + eb(tag) + h(3, title) + small(summary) + (f'<!-- wp:paragraph --><p><a href="{link}" rel="noopener"><strong>Visit {link[8:]} ↗</strong></a></p><!-- /wp:paragraph -->' if link.startswith("http") else f'<!-- wp:paragraph --><p><a href="{link}"><strong>Find out more →</strong></a></p><!-- /wp:paragraph -->'))
 
 
+
 pages["work"] = (
     hero("Work", "Selected projects", "Websites and software we've designed, built and look after, including our own products and the websites that sell them.")
     + sec(grid(
@@ -162,6 +175,7 @@ pages["work"] = (
         case("Software · SaaS platform", "Plant Safe", "Machinery inspection and maintenance records for engineering sites, with tablet job sheets and audit-ready reports.", "ps-cal", "/products/"),
         case("Website", "plant-safe.co.uk", "Product website with feature tour, AI assistant walkthrough, pricing and trial sign-up.", "site-ps", "https://plant-safe.co.uk"),
         case("Client website", "Linter Interiors", "Elegant one-page site for a family-run Wynyard interiors studio: project gallery, four-step process and a consultation enquiry form.", "site-li", "https://linterinteriors.co.uk"), minw="20rem"), "mist")
+    + sec(LYNSEY)
     + cta("Want to be next?", "Tell us about your project and we'll show you what's possible.")
 )
 
