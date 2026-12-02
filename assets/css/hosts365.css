@@ -111,3 +111,23 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 	.h365-header .wp-block-buttons { display: none; }
 	.h365-header .h365-logo { font-size: 1.35rem; }
 }
+
+/* Home hero artwork: product collage blended in with a soft glow */
+.h365-hero { overflow: hidden; }
+.h365-hero-art { position: relative; padding: 1.5rem 0 4.5rem 2.5rem; isolation: isolate; }
+.h365-hero-art::before { content: ""; position: absolute; z-index: -1; inset: -15% -25% -10% -5%;
+	background:
+		radial-gradient(closest-side at 60% 45%, rgba(35, 71, 224, 0.20), transparent 75%),
+		radial-gradient(closest-side at 25% 85%, rgba(125, 151, 255, 0.28), transparent 70%),
+		radial-gradient(closest-side at 90% 10%, rgba(15, 118, 110, 0.10), transparent 70%);
+	filter: blur(24px); }
+.h365-hero-art figure.h365-shot.is-main { margin: 0; transform: perspective(1600px) rotateY(-6deg) rotateX(2deg); transform-origin: left center; }
+.h365-hero-art figure.h365-shot.is-inset { position: absolute; left: 0; bottom: 0; width: 46%; margin: 0;
+	box-shadow: 0 2px 4px rgba(11,20,36,.06), 0 30px 60px -18px rgba(11,20,36,.45); }
+.h365-hero-art figure.h365-shot.is-inset img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
+@media (max-width: 781px) {
+	.h365-hero-art { padding: 0.5rem 0 3rem 1.25rem; margin-top: 1rem; }
+	.h365-hero-art figure.h365-shot.is-main { transform: none; }
+	.h365-hero-art figure.h365-shot.is-inset { width: 44%; }
+}
+@media (prefers-reduced-motion: reduce) { .h365-hero-art figure.h365-shot.is-main { transform: none; } }
