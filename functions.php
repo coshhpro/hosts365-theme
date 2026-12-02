@@ -96,7 +96,7 @@ function hosts365_meta_description() {
 		'products'      => 'Fleet Halo and Plant Safe: software from Hosts365 for fleet compliance, plant inspections and maintenance records.',
 		'work'          => 'Recent Hosts365 projects, including Fleet Halo, Plant Safe and Linter Interiors.',
 		'about'         => 'About Hosts365 Web Services Limited, a web development company based in Sedgefield, County Durham.',
-		'contact'       => 'Start a project with Hosts365. Call 07356 071397 or email admin@hosts365.co.uk.',
+		'contact'       => 'Start a project with Hosts365. Call 07356 053702 or email admin@hosts365.co.uk.',
 		'our-plans'     => 'Hosts365 VPN plans: monthly, six-month and annual subscriptions with servers in dozens of countries.',
 		'server-list'   => 'The full list of Hosts365 VPN server locations.',
 	);
@@ -138,7 +138,7 @@ add_action(
 				'logo'        => $img,
 				'image'       => $img,
 				'description' => hosts365_meta_description() ?: 'Websites, web apps and bespoke systems.',
-				'telephone'   => '+447356071397',
+				'telephone'   => '+447356053702',
 				'email'       => 'admin@hosts365.co.uk',
 				'address'     => array(
 					'@type'           => 'PostalAddress',
