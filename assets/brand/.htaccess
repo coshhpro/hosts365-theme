@@ -1,0 +1,4 @@
+# Let other services (FreeAgent, email tools) load the public logo files
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+</IfModule>
