@@ -8,6 +8,7 @@ IMG = {
     "fh-real": (TH("fleet-halo-dashboard.webp"), "Fleet Halo dashboard: fleet availability, VOR, safety inspections, defects and brake tests"),
     "site-fh": (TH("site-fleet-halo.webp"), "The fleet-halo.co.uk website, designed and built by Hosts365"),
     "site-ps": (TH("site-plant-safe.webp"), "The plant-safe.co.uk website, designed and built by Hosts365"),
+    "site-li": (TH("site-linter-interiors.webp"), "The Linter Interiors website, designed and built by Hosts365"),
     "fh-dash": (UP + "Fleet-Halo-dashboard.webp", "Fleet Halo dashboard showing fleet availability, VOR, PMIs due and open defects"),
     "fh-plan": (UP + "Fleet-Halo-PMI-planner.webp", "Fleet Halo PMI planner by ISO week"),
     "fh-pmi": (UP + "Fleet-Halo-PMI-on-tablet.webp", "Fleet Halo PMI inspection sheet on a tablet"),
@@ -150,7 +151,7 @@ pages["products"] = (
 
 
 def case(tag, title, summary, key, link):
-    return card(img(key) + eb(tag) + h(3, title) + small(summary) + f'<!-- wp:paragraph --><p><a href="{link}"><strong>Find out more →</strong></a></p><!-- /wp:paragraph -->')
+    return card(img(key) + eb(tag) + h(3, title) + small(summary) + (f'<!-- wp:paragraph --><p><a href="{link}" rel="noopener"><strong>Visit {link[8:]} ↗</strong></a></p><!-- /wp:paragraph -->' if link.startswith("http") else f'<!-- wp:paragraph --><p><a href="{link}"><strong>Find out more →</strong></a></p><!-- /wp:paragraph -->'))
 
 
 pages["work"] = (
@@ -160,7 +161,7 @@ pages["work"] = (
         case("Website", "fleet-halo.co.uk", "Fast, search-friendly marketing site with live demo, pricing and free-trial sign-up.", "site-fh", "https://fleet-halo.co.uk"),
         case("Software · SaaS platform", "Plant Safe", "Machinery inspection and maintenance records for engineering sites, with tablet job sheets and audit-ready reports.", "ps-cal", "/products/"),
         case("Website", "plant-safe.co.uk", "Product website with feature tour, AI assistant walkthrough, pricing and trial sign-up.", "site-ps", "https://plant-safe.co.uk"),
-        card(eb("Client website") + h(3, "Linter Interiors") + small("[What we built and the result]")), minw="20rem"), "mist")
+        case("Client website", "Linter Interiors", "Elegant one-page site for a family-run Wynyard interiors studio: project gallery, four-step process and a consultation enquiry form.", "site-li", "https://linterinteriors.co.uk"), minw="20rem"), "mist")
     + cta("Want to be next?", "Tell us about your project and we'll show you what's possible.")
 )
 
