@@ -12,6 +12,11 @@ add_action(
 	function () {
 		$ver = wp_get_theme()->get( 'Version' );
 		wp_enqueue_style( 'hosts365', get_theme_file_uri( 'assets/css/hosts365.css' ), array(), $ver );
+
+		// Fallback for builds uploaded without the self-hosted font files.
+		if ( ! file_exists( get_theme_file_path( 'assets/fonts/inter-var.woff2' ) ) ) {
+			wp_enqueue_style( 'hosts365-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap', array(), null );
+		}
 	}
 );
 
