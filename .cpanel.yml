@@ -1,7 +1,6 @@
 ---
 deployment:
   tasks:
-    # Staging. Change THEME_DIR to the live site's path when going live.
-    - export THEME_DIR=/home/hosts365co/staging.hosts365.co.uk/wp-content/themes/hosts365/
-    - /bin/mkdir -p $THEME_DIR
-    - /bin/rsync -a --delete --exclude=.git --exclude=.cpanel.yml --exclude=tools --exclude=README.md --exclude=.gitignore ./ $THEME_DIR
+    # Staging target. For the live site, change the path below.
+    - /bin/mkdir -p /home/hosts365co/staging.hosts365.co.uk/wp-content/themes/hosts365
+    - /bin/cp -R assets parts patterns templates functions.php style.css theme.json /home/hosts365co/staging.hosts365.co.uk/wp-content/themes/hosts365/
