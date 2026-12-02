@@ -33,3 +33,12 @@
 
 /* Accessible focus */
 :where(a, button, input, select, textarea):focus-visible { outline: 2px solid #2347E0; outline-offset: 2px; }
+
+/* Headings never break mid-word */
+h1, h2, h3, h4, .wp-block-heading { overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
+.h365-card h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
+
+/* Product screenshots */
+.h365-shot img { border-radius: 14px; border: 1px solid #E2E8F0; box-shadow: 0 30px 60px -24px rgba(11, 20, 36, 0.35); display: block; width: 100%; height: auto; }
+.has-midnight-background-color .h365-shot img { border-color: #1E2D4A; }
+.h365-card .h365-shot img { box-shadow: none; border-radius: 10px; }
