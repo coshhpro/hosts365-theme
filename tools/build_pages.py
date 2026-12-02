@@ -178,7 +178,7 @@ pages["contact"] = (
     + sec(grid(card(h(3, "Send us a message") + '<!-- wp:shortcode -->[contact-form-7 id="f60bc97" title="Common Contact Form"]<!-- /wp:shortcode -->'),
                card(h(3, "Other ways to reach us") + small('<strong>Phone</strong><br><a href="tel:07356071397">07356 071397</a>')
                     + small('<strong>Email</strong><br><a href="mailto:admin@hosts365.co.uk">admin@hosts365.co.uk</a>')
-                    + small("<strong>Address</strong><br>26 Saddler Drive, Sedgefield, County Durham, TS21 2BF")), minw="22rem"), "mist")
+                    + small("<strong>Address</strong><br>26 Saddler Drive, Sedgefield, County Durham, TS21 2BF")), minw="28rem"), "mist")
 )
 
 titles = {"business": "Business", "home-personal": "Home &amp; Personal", "products": "Products", "work": "Work", "about": "About", "contact": "Contact"}
