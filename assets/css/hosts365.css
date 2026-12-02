@@ -139,3 +139,6 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 .h365-testimonial .h365-quote p::after { content: "\201D"; color: #2347E0; }
 .h365-testimonial .h365-quote cite { font-style: normal; font-size: 0.95rem; color: #475569; }
 .h365-testimonial .h365-quote cite strong { color: #0B1424; }
+
+/* Contact form honeypot: hidden from people, visible to bots */
+.h365-hp { position: absolute !important; left: -10000px !important; top: auto !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }

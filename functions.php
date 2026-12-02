@@ -176,3 +176,66 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Contact form spam protection (Contact Form 7), invisible to real visitors:
+ * 1. Honeypot: a hidden field people never see; bots that fill it are rejected.
+ * 2. Timing: a signed timestamp; forms sent within 3 seconds of loading, or with
+ *    a missing/forged/very old timestamp, are rejected.
+ * 3. Link stuffing: messages with more than 2 web links are rejected.
+ * Rejected messages are not emailed; the sender sees CF7's standard error.
+ */
+function hosts365_form_sig( $t ) {
+	return substr( hash_hmac( 'sha256', (string) $t, wp_salt( 'nonce' ) ), 0, 16 );
+}
+add_filter(
+	'wpcf7_form_hidden_fields',
+	function ( $fields ) {
+		$t                  = time();
+		$fields['h365_ts'] = $t . '.' . hosts365_form_sig( $t );
+		return $fields;
+	}
+);
+add_filter(
+	'wpcf7_form_elements',
+	function ( $html ) {
+		return $html . '<div class="h365-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="h365_website" value="" tabindex="-1" autocomplete="off"></label></div>';
+	}
+);
+add_filter(
+	'wpcf7_spam',
+	function ( $spam, $submission = null ) {
+		if ( $spam ) {
+			return $spam;
+		}
+		$reason = '';
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- CF7 handles the request; these are read-only checks.
+		$hp  = isset( $_POST['h365_website'] ) ? trim( wp_unslash( $_POST['h365_website'] ) ) : null;
+		$ts  = isset( $_POST['h365_ts'] ) ? sanitize_text_field( wp_unslash( $_POST['h365_ts'] ) ) : '';
+		$msg = isset( $_POST['your-message'] ) ? wp_unslash( $_POST['your-message'] ) : '';
+		// phpcs:enable
+		$parts = explode( '.', $ts );
+		if ( null === $hp ) {
+			$reason = 'Honeypot field missing';
+		} elseif ( '' !== $hp ) {
+			$reason = 'Honeypot field filled in';
+		} elseif ( 2 !== count( $parts ) || ! hash_equals( hosts365_form_sig( $parts[0] ), $parts[1] ) ) {
+			$reason = 'Missing or forged form timestamp';
+		} elseif ( time() - (int) $parts[0] < 3 ) {
+			$reason = 'Sent too quickly after the page loaded';
+		} elseif ( time() - (int) $parts[0] > 2 * DAY_IN_SECONDS ) {
+			$reason = 'Form page was more than 2 days old';
+		} elseif ( preg_match_all( '#https?://|www\.#i', $msg ) > 2 ) {
+			$reason = 'Too many links in the message';
+		}
+		if ( $reason ) {
+			if ( $submission && method_exists( $submission, 'add_spam_log' ) ) {
+				$submission->add_spam_log( array( 'agent' => 'hosts365', 'reason' => $reason ) );
+			}
+			return true;
+		}
+		return false;
+	},
+	10,
+	2
+);
