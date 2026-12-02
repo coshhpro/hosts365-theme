@@ -80,3 +80,28 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 .wpcf7 .wpcf7-not-valid { border-color: #B91C1C; }
 .wpcf7 .wpcf7-not-valid-tip { font-size: 0.8125rem; color: #B91C1C; margin-top: 0.35rem; }
 .wpcf7 form .wpcf7-response-output { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.9375rem; }
+
+/* Pricing cards */
+.h365-price { font-family: 'Space Grotesk', sans-serif; font-size: 2.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0.25rem 0 0; color: #0B1424; }
+.h365-price small { font-size: 1rem; font-weight: 500; color: #64748B; letter-spacing: 0; }
+.h365-card.is-featured { border: 2px solid #2347E0; box-shadow: 0 24px 48px -24px rgba(35, 71, 224, 0.45); position: relative; }
+.h365-badge { display: inline-block; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #2347E0; border-radius: 999px; padding: 0.3rem 0.7rem; margin: 0 !important; }
+.h365-card .wp-block-buttons { margin-top: auto; }
+.h365-card .wp-block-button, .h365-card .wp-block-button__link { width: 100%; text-align: center; }
+.h365-ticks { list-style: none; padding-left: 0 !important; }
+.h365-ticks li { position: relative; padding-left: 1.6rem; margin: 0.35rem 0; }
+.h365-ticks li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 1rem; height: 0.55rem; border-left: 2px solid #2347E0; border-bottom: 2px solid #2347E0; transform: rotate(-45deg); }
+
+/* App download chips */
+.h365-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.h365-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #CBD5E1; border-radius: 999px; color: #0B1424; background: #FFFFFF; font-weight: 600; font-size: 0.9375rem; }
+.h365-chips a:hover { border-color: #2347E0; color: #2347E0; }
+
+/* Tables (server list) */
+.h365-table { overflow-x: auto; }
+.h365-table table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; background: #FFFFFF; }
+.h365-table th { text-align: left; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; padding: 0.75rem 1rem; border-bottom: 2px solid #E2E8F0; position: sticky; top: 0; background: #FFFFFF; }
+.h365-table td { padding: 0.7rem 1rem; border-bottom: 1px solid #F1F5F9; }
+.h365-table tr:hover td { background: #F8FAFC; }
+.h365-table td:nth-child(3) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; }
+.h365-table td:nth-child(4) { color: #166534; font-weight: 600; }
