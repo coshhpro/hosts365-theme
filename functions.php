@@ -35,3 +35,31 @@ add_action(
 		register_block_pattern_category( 'hosts365', array( 'label' => __( 'Hosts365', 'hosts365' ) ) );
 	}
 );
+
+/**
+ * Permanent redirects from the old site's addresses.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		$map  = array(
+			'privacy-policy-page' => '/privacy-policy/',
+			'about-us-01'         => '/about/',
+			'contact-2'           => '/contact/',
+			'contact-3'           => '/contact/',
+			'pricing-page'        => '/contact/',
+			'service-01'          => '/business/',
+			'team-01'             => '/about/',
+			'two-columns'         => '/',
+			'sample-page-2'       => '/',
+			'faq'                 => '/contact/',
+			'server-list-2'       => '/server-list/',
+		);
+		$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+		if ( isset( $map[ $path ] ) ) {
+			wp_safe_redirect( home_url( $map[ $path ] ), 301, 'Hosts365' );
+			exit;
+		}
+	},
+	1
+);
