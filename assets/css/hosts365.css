@@ -38,10 +38,23 @@
 h1, h2, h3, h4, .wp-block-heading { overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
 .h365-card h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
 
-/* Product screenshots */
-.h365-shot img { border-radius: 14px; border: 1px solid #E2E8F0; box-shadow: 0 30px 60px -24px rgba(11, 20, 36, 0.35); display: block; width: 100%; height: auto; }
-.has-midnight-background-color .h365-shot img { border-color: #1E2D4A; }
-.h365-card .h365-shot img { box-shadow: none; border-radius: 10px; }
+/* Product screenshots: framed like a browser window */
+figure.h365-shot { position: relative; margin: 0; padding-top: 28px; border-radius: 16px; overflow: hidden;
+	background: #F1F5F9; border: 1px solid #E2E8F0; box-shadow: 0 1px 2px rgba(11,20,36,.04), 0 24px 48px -20px rgba(11,20,36,.28); }
+figure.h365-shot::before { content: ""; position: absolute; top: 10px; left: 14px; width: 44px; height: 8px;
+	background: radial-gradient(circle at 4px 4px, #CBD5E1 4px, transparent 4.5px) 0 0 / 18px 8px repeat-x; }
+figure.h365-shot img { display: block; width: 100%; height: auto; border-radius: 0; border: 0; border-top: 1px solid #E2E8F0; }
+.has-midnight-background-color figure.h365-shot { background: #1A2742; border-color: #26365A; box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); }
+.has-midnight-background-color figure.h365-shot::before { background-image: radial-gradient(circle at 4px 4px, #3B4D73 4px, transparent 4.5px); }
+.has-midnight-background-color figure.h365-shot img { border-top-color: #26365A; }
+/* Thumbnails in grids and cards: consistent size, cropped from the top */
+.is-layout-grid > figure.h365-shot img, .h365-card figure.h365-shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.h365-card figure.h365-shot { box-shadow: none; border-radius: 12px; padding-top: 22px; }
+.h365-card figure.h365-shot::before { top: 8px; left: 11px; transform: scale(.8); transform-origin: left top; }
+/* Lead images sit slightly larger with gentle hover lift */
+.wp-block-column figure.h365-shot { transition: transform .3s ease, box-shadow .3s ease; }
+.wp-block-column figure.h365-shot:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .wp-block-column figure.h365-shot { transition: none; } .wp-block-column figure.h365-shot:hover { transform: none; } }
 
 /* Contact Form 7 — match the site */
 .wpcf7 form > p, .wpcf7 form .wpcf7-form > p { margin: 0 0 1.1rem; }

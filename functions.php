@@ -10,7 +10,8 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		$ver = wp_get_theme()->get( 'Version' );
+		// Version from the file's modified time, so every deploy busts browser caches.
+		$ver = (string) filemtime( get_theme_file_path( 'assets/css/hosts365.css' ) );
 		wp_enqueue_style( 'hosts365', get_theme_file_uri( 'assets/css/hosts365.css' ), array(), $ver );
 
 		// Fallback for builds uploaded without the self-hosted font files.
