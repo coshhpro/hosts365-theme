@@ -84,3 +84,95 @@ add_action(
 );
 add_filter( 'login_headerurl', fn() => home_url( '/' ) );
 add_filter( 'login_headertext', fn() => 'Hosts365' );
+
+/**
+ * Search: page descriptions, social sharing tags and business details for Google.
+ */
+function hosts365_meta_description() {
+	$map = array(
+		''              => 'Hosts365 builds websites, web apps and bespoke systems for businesses and individuals across the North East, including Fleet Halo and Plant Safe.',
+		'business'      => 'Websites, web apps and bespoke systems for businesses: designed, built and supported by Hosts365 in County Durham.',
+		'home-personal' => 'Websites and online help for individuals, clubs and small projects, from a local North East web developer.',
+		'products'      => 'Fleet Halo and Plant Safe: software from Hosts365 for fleet compliance, plant inspections and maintenance records.',
+		'work'          => 'Recent Hosts365 projects, including Fleet Halo, Plant Safe and Linter Interiors.',
+		'about'         => 'About Hosts365 Web Services Limited, a web development company based in Sedgefield, County Durham.',
+		'contact'       => 'Start a project with Hosts365. Call 07356 071397 or email admin@hosts365.co.uk.',
+		'our-plans'     => 'Hosts365 VPN plans: monthly, six-month and annual subscriptions with servers in dozens of countries.',
+		'server-list'   => 'The full list of Hosts365 VPN server locations.',
+	);
+	if ( is_front_page() ) {
+		return $map[''];
+	}
+	if ( is_page() ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		if ( isset( $map[ $slug ] ) ) {
+			return $map[ $slug ];
+		}
+		$excerpt = wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) );
+		return $excerpt ? wp_trim_words( $excerpt, 28, '…' ) : '';
+	}
+	return '';
+}
+
+add_action(
+	'wp_head',
+	function () {
+		$desc  = hosts365_meta_description();
+		$title = wp_get_document_title();
+		$url   = is_front_page() ? home_url( '/' ) : get_permalink();
+		$img   = get_theme_file_uri( 'assets/brand/hosts365-logo.png' );
+		if ( $desc ) {
+			printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $desc ) );
+		}
+		printf( "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Hosts365\">\n<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:url\" content=\"%s\">\n<meta property=\"og:image\" content=\"%s\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n", esc_attr( $title ), esc_url( $url ), esc_url( $img ) );
+		if ( $desc ) {
+			printf( "<meta property=\"og:description\" content=\"%s\">\n", esc_attr( $desc ) );
+		}
+		if ( is_front_page() || is_page( array( 'about', 'contact' ) ) ) {
+			$data = array(
+				'@context'    => 'https://schema.org',
+				'@type'       => 'ProfessionalService',
+				'name'        => 'Hosts365 Web Services Limited',
+				'alternateName' => 'Hosts365',
+				'url'         => home_url( '/' ),
+				'logo'        => $img,
+				'image'       => $img,
+				'description' => hosts365_meta_description() ?: 'Websites, web apps and bespoke systems.',
+				'telephone'   => '+447356071397',
+				'email'       => 'admin@hosts365.co.uk',
+				'address'     => array(
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => '26 Saddler Drive',
+					'addressLocality' => 'Sedgefield',
+					'addressRegion'   => 'County Durham',
+					'postalCode'      => 'TS21 2BF',
+					'addressCountry'  => 'GB',
+				),
+				'areaServed'  => array( 'North East England', 'United Kingdom' ),
+				'identifier'  => array( '@type' => 'PropertyValue', 'propertyID' => 'Companies House', 'value' => '13180746' ),
+				'sameAs'      => array( 'https://fleet-halo.co.uk', 'https://plant-safe.co.uk' ),
+			);
+			echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+		}
+	},
+	2
+);
+
+// Keep shop utility pages and user archives out of the sitemap.
+add_filter(
+	'wp_sitemaps_add_provider',
+	fn( $provider, $name ) => 'users' === $name ? false : $provider,
+	10,
+	2
+);
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	function ( $args, $post_type ) {
+		if ( 'page' === $post_type && function_exists( 'wc_get_page_id' ) ) {
+			$args['post__not_in'] = array_filter( array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ), wc_get_page_id( 'shop' ) ) );
+		}
+		return $args;
+	},
+	10,
+	2
+);
