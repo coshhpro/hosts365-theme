@@ -167,3 +167,5 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 .h365-wa svg { width: 22px; height: 22px; flex: none; }
 @media (max-width: 640px) { .h365-wa { right: 1rem; bottom: 1rem; padding: 0.8rem; } .h365-wa span { display: none; } }
 @media print { .h365-wa { display: none; } }
+
+.wpcf7 select { font-weight: 400; color: #0B1424; }
