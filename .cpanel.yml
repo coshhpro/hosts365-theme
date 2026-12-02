@@ -1,6 +1,12 @@
 ---
 deployment:
   tasks:
-    # Staging target. For the live site, change the path below.
+    # Staging
     - /bin/mkdir -p /home/hosts365co/staging.hosts365.co.uk/wp-content/themes/hosts365
     - /bin/cp -R assets parts patterns templates functions.php style.css theme.json /home/hosts365co/staging.hosts365.co.uk/wp-content/themes/hosts365/
+    # Live
+    - /bin/mkdir -p /home/hosts365co/public_html/wp-content/themes/hosts365
+    - /bin/cp -R assets parts patterns templates functions.php style.css theme.json /home/hosts365co/public_html/wp-content/themes/hosts365/
+    # Product screenshots used by the page patterns
+    - /bin/mkdir -p /home/hosts365co/public_html/wp-content/uploads/2026/12
+    - /bin/cp -n /home/hosts365co/staging.hosts365.co.uk/wp-content/uploads/2026/12/Fleet-Halo-*.webp /home/hosts365co/staging.hosts365.co.uk/wp-content/uploads/2026/12/PlantSafe-*.jpg /home/hosts365co/public_html/wp-content/uploads/2026/12/
