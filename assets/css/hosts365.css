@@ -42,3 +42,28 @@ h1, h2, h3, h4, .wp-block-heading { overflow-wrap: normal; word-break: normal; h
 .h365-shot img { border-radius: 14px; border: 1px solid #E2E8F0; box-shadow: 0 30px 60px -24px rgba(11, 20, 36, 0.35); display: block; width: 100%; height: auto; }
 .has-midnight-background-color .h365-shot img { border-color: #1E2D4A; }
 .h365-card .h365-shot img { box-shadow: none; border-radius: 10px; }
+
+/* Contact Form 7 — match the site */
+.wpcf7 form > p, .wpcf7 form .wpcf7-form > p { margin: 0 0 1.1rem; }
+.wpcf7 br { display: none; }
+.wpcf7 label { display: block; font-size: 0.875rem; font-weight: 600; color: #334155; line-height: 1.4; }
+.wpcf7 .wpcf7-form-control-wrap { display: block; margin-top: 0.4rem; }
+.wpcf7 input[type="text"], .wpcf7 input[type="email"], .wpcf7 input[type="tel"], .wpcf7 input[type="url"],
+.wpcf7 input[type="number"], .wpcf7 select, .wpcf7 textarea {
+	width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; line-height: 1.5; color: #0B1424;
+	padding: 0.8rem 1rem; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+.wpcf7 textarea { min-height: 9rem; resize: vertical; }
+.wpcf7 input::placeholder, .wpcf7 textarea::placeholder { color: #94A3B8; font-family: inherit; }
+.wpcf7 input:focus, .wpcf7 select:focus, .wpcf7 textarea:focus { outline: none; border-color: #2347E0; box-shadow: 0 0 0 3px rgba(35, 71, 224, 0.15); }
+.wpcf7 input[type="submit"], .wpcf7 .wpcf7-submit {
+	appearance: none; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.9375rem; color: #FFFFFF;
+	background: #2347E0; border: 0; border-radius: 10px; padding: 0.85rem 1.6rem; min-height: 48px; margin-top: 0.4rem;
+	transition: background .15s ease;
+}
+.wpcf7 input[type="submit"]:hover, .wpcf7 .wpcf7-submit:hover { background: #1A35AD; }
+.wpcf7 .wpcf7-spinner { vertical-align: middle; }
+.wpcf7 .wpcf7-not-valid { border-color: #B91C1C; }
+.wpcf7 .wpcf7-not-valid-tip { font-size: 0.8125rem; color: #B91C1C; margin-top: 0.35rem; }
+.wpcf7 form .wpcf7-response-output { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.9375rem; }
