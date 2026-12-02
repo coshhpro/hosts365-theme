@@ -1,0 +1,197 @@
+"""Builds the Hosts365 page patterns. Run from anywhere; writes into the theme's patterns folder."""
+import json
+
+THEME = "/home/claude/hosts365-theme/patterns"
+UP = "/wp-content/uploads/2026/12/"
+IMG = {
+    "fh-dash": (UP + "Fleet-Halo-dashboard.webp", "Fleet Halo dashboard showing fleet availability, VOR, PMIs due and open defects"),
+    "fh-plan": (UP + "Fleet-Halo-PMI-planner.webp", "Fleet Halo PMI planner by ISO week"),
+    "fh-pmi": (UP + "Fleet-Halo-PMI-on-tablet.webp", "Fleet Halo PMI inspection sheet on a tablet"),
+    "fh-drv": (UP + "Fleet-Halo-driver-check.webp", "Fleet Halo driver walkaround check on a phone"),
+    "ps-cal": (UP + "PlantSafe-service-calendar.jpg", "PlantSafe service calendar showing services due, overdue and completed"),
+    "ps-job": (UP + "PlantSafe-job-sheet-on-tablet.jpg", "PlantSafe job sheet on a tablet"),
+    "ps-rec": (UP + "PlantSafe-signed-record.jpg", "A signed and archived service record in PlantSafe"),
+    "ps-trend": (UP + "PlantSafe-failure-trends.jpg", "PlantSafe failure trends page with a monthly chart"),
+}
+J = lambda o: json.dumps(o, separators=(",", ":"))
+
+
+def sec(inner, bg=None, top=True):
+    a = {"align": "full", "style": {"spacing": {"padding": {"top": "var:preset|spacing|60" if top else "0", "bottom": "var:preset|spacing|60"}}}, "layout": {"type": "constrained"}}
+    c = "wp-block-group alignfull"
+    if bg:
+        a["backgroundColor"] = bg
+        c += f" has-{bg}-background-color has-background"
+    pt = "var(--wp--preset--spacing--60)" if top else "0"
+    return f'<!-- wp:group {J(a)} --><div class="{c}" style="padding-top:{pt};padding-bottom:var(--wp--preset--spacing--60)">{inner}</div><!-- /wp:group -->'
+
+
+def wide(i):
+    return f'<!-- wp:group {{"align":"wide","layout":{{"type":"constrained","justifyContent":"left","contentSize":"760px"}}}} --><div class="wp-block-group alignwide">{i}</div><!-- /wp:group -->'
+
+
+def grid(*cards, minw="16rem"):
+    a = {"align": "wide", "style": {"spacing": {"blockGap": "1.5rem"}}, "layout": {"type": "grid", "minimumColumnWidth": minw}}
+    return f'<!-- wp:group {J(a)} --><div class="wp-block-group alignwide">' + "".join(cards) + "</div><!-- /wp:group -->"
+
+
+def split(left, right, flip=False):
+    """Two columns, text + image, stacking on mobile."""
+    cols = [left, right] if not flip else [right, left]
+    out = '<!-- wp:columns {"align":"wide","verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"4rem"}}}} --><div class="wp-block-columns alignwide are-vertically-aligned-center">'
+    for c in cols:
+        out += f'<!-- wp:column {{"verticalAlignment":"center"}} --><div class="wp-block-column is-vertically-aligned-center">{c}</div><!-- /wp:column -->'
+    return out + "</div><!-- /wp:columns -->"
+
+
+def img(key):
+    src, alt = IMG[key]
+    return f'<!-- wp:image {{"sizeSlug":"full","linkDestination":"none","className":"h365-shot"}} --><figure class="wp-block-image size-full h365-shot"><img src="{src}" alt="{alt}" loading="lazy"/></figure><!-- /wp:image -->'
+
+
+eb = lambda t: f'<!-- wp:paragraph {{"className":"is-style-eyebrow"}} --><p class="is-style-eyebrow">{t}</p><!-- /wp:paragraph -->'
+
+
+def h(l, t, white=False):
+    if white:
+        return f'<!-- wp:heading {{"level":{l},"textColor":"white"}} --><h{l} class="wp-block-heading has-white-color has-text-color">{t}</h{l}><!-- /wp:heading -->'
+    return f'<!-- wp:heading {{"level":{l}}} --><h{l} class="wp-block-heading">{t}</h{l}><!-- /wp:heading -->'
+
+
+def p(t, c="slate", s="large"):
+    return f'<!-- wp:paragraph {{"textColor":"{c}","fontSize":"{s}"}} --><p class="has-{c}-color has-text-color has-{s}-font-size">{t}</p><!-- /wp:paragraph -->'
+
+
+def btn(t, u, light=False):
+    if light:
+        return f'<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {{"backgroundColor":"white","textColor":"midnight"}} --><div class="wp-block-button"><a class="wp-block-button__link has-midnight-color has-white-background-color has-text-color has-background wp-element-button" href="{u}">{t}</a></div><!-- /wp:button --></div><!-- /wp:buttons -->'
+    return f'<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{u}">{t}</a></div><!-- /wp:button --></div><!-- /wp:buttons -->'
+
+
+def ul(items, col="#334155"):
+    return f'<!-- wp:list {{"style":{{"color":{{"text":"{col}"}}}}}} --><ul style="color:{col}" class="wp-block-list has-text-color">' + "".join(f"<!-- wp:list-item --><li>{i}</li><!-- /wp:list-item -->" for i in items) + "</ul><!-- /wp:list -->"
+
+
+def card(i):
+    return f'<!-- wp:group {{"className":"h365-card","style":{{"spacing":{{"padding":{{"top":"2rem","bottom":"2rem","left":"2rem","right":"2rem"}}}}}},"layout":{{"type":"flex","orientation":"vertical"}}}} --><div class="wp-block-group h365-card" style="padding-top:2rem;padding-right:2rem;padding-bottom:2rem;padding-left:2rem">{i}</div><!-- /wp:group -->'
+
+
+def wordmark(name, bold, dark):
+    col = ',"textColor":"white"' if dark else ""
+    cls = "has-white-color has-text-color " if dark else ""
+    return f'<!-- wp:paragraph {{"fontSize":"xx-large","fontFamily":"space-grotesk"{col}}} --><p class="{cls}has-space-grotesk-font-family has-xx-large-font-size">{name}<strong>{bold}</strong></p><!-- /wp:paragraph -->'
+
+
+cta = lambda head, sub: sec(wide(h(2, head, True) + p(sub, "line") + btn("Start a project →", "/contact/", True)), "midnight")
+hero = lambda e, t, s, b=None: sec(wide(eb(e) + h(1, t) + p(s) + (btn(*b) if b else "")))
+small = lambda t: p(t, s="medium")
+
+pages = {}
+
+pages["business"] = (
+    hero("For business", "Software and websites built around how your business actually works.",
+         "Spreadsheets, paper forms and software that almost fits cost you hours every week. We build web systems your team will use, on the shop floor, in the cab or at a desk.",
+         ("Book a free consultation →", "/contact/"))
+    + sec(wide(h(2, "What we build")) + grid(
+        card(h(3, "Bespoke web apps") + small("Booking, job tracking, quoting, stock or anything else your team does by hand today.")),
+        card(h(3, "Compliance &amp; records") + small("Digital checks, inspections and signed records that stand up to an audit.")),
+        card(h(3, "Websites &amp; shops") + small("Fast, professional company websites that bring in enquiries and sales.")),
+        card(h(3, "Integrations") + small("Connect the tools you already use so data is entered once, not three times."))), "mist")
+    + sec(split(eb("Proof, not promises") + h(2, "We build and run our own business software")
+                + p('Fleet Halo keeps HGV fleets DVSA-ready. Plant Safe gives engineering sites audit-ready inspection records. Both are live subscription platforms, so we know what it takes to build software people rely on every day.')
+                + btn("See our products →", "/products/"), img("fh-dash")))
+    + sec(grid(
+        card(h(3, "You work with the developer") + small("No account managers. The person you talk to builds it.")),
+        card(h(3, "Real industry experience") + small("Built by someone who works in health, safety and compliance, not just code.")),
+        card(h(3, "Looked after long-term") + small("UK hosting, updates, backups and changes handled once you're live."))), "mist")
+    + cta("Got a process that should be easier?", "Tell us how it works today. We'll tell you honestly whether software will help.")
+)
+
+pages["home-personal"] = (
+    hero("For home &amp; personal", "A website that's properly yours, without the jargon.",
+         "Whether you're a sole trader, run a club or just want a proper home online, we'll design it, build it and look after it, explained in plain English.",
+         ("Tell us what you need →", "/contact/"))
+    + sec(wide(h(2, "Who we help")) + grid(
+        card(h(3, "Sole traders") + small("Tradespeople, therapists, makers: a site that brings in work and looks the part.")),
+        card(h(3, "Clubs &amp; charities") + small("Fixtures, events, news and memberships in one easy place to update.")),
+        card(h(3, "Portfolios") + small("Show off your work, your photography or your story.")),
+        card(h(3, "Existing sites") + small("Slow, broken or dated? We'll fix it up or start fresh."))), "mist")
+    + sec(wide(h(2, "Everything taken care of") + p("You get a finished website, not a box of parts. Every site comes with the essentials, and we stay on hand once it's live.")
+               + ul(["Designed for you, not from a template", "Looks great on phones, tablets and computers", "Contact forms and enquiry emails set up",
+                     "Found on Google with the basics done right", "Secure UK hosting, updates and backups", "Changes made for you when you need them"])))
+    + cta("Ready for a website you're proud of?", "Tell us a bit about it and we'll come back with ideas, no obligation.")
+)
+
+
+def product(name, bold, url, lead, feats, who, dark, main_img, gallery, flip):
+    txt = (wordmark(name, bold, dark) + p(lead, "line" if dark else "slate") + ul(feats, "#E2E8F0" if dark else "#334155")
+           + p(f"<strong>Who it's for:</strong> {who}", "line" if dark else "slate", "medium") + btn(f"Visit {url[8:]} ↗", url, dark))
+    body = split(txt, img(main_img), flip) + grid(*[img(g) for g in gallery], minw="14rem")
+    return sec(body, "midnight" if dark else None)
+
+
+pages["products"] = (
+    hero("Our products", "Compliance software, built from the shop floor up.",
+         "Fleet Halo and Plant Safe are Hosts365 products. Both run in the browser on phones, tablets and PCs, work offline, and come with a 30-day free trial.")
+    + product("Fleet ", "Halo", "https://fleet-halo.co.uk", "HGV maintenance and compliance in one place: every vehicle inspected, every check on record.",
+              ["PMI planner by ISO week, with brake test records", "Digital PMI sheets with photos and signatures", "Driver walkaround checks on the phone, offline",
+               "Defect tracking, MOT data and recall matching", "Inspection packs ready for DVSA visits"],
+              "UK hauliers, own-account fleets, transport managers and garages.", True, "fh-dash", ["fh-plan", "fh-pmi", "fh-drv"], False)
+    + product("Plant", "Safe", "https://plant-safe.co.uk", "Inspection and maintenance records for machinery, ready for any audit.",
+              ["Tablet job sheets with per-machine checklists", "Locked, numbered, signed records as PDF or CSV", "Colour-coded service calendar",
+               "Failure trends and repeat-fault flagging", "QR labels and fitter PIN logins"],
+              "UK engineering and manufacturing sites working to PUWER, LOLER, ISO 9001 and 45001.", False, "ps-cal", ["ps-job", "ps-rec", "ps-trend"], True)
+    + cta("Need something built for your business?", "If our products are close but not quite right, we can build a system around how you work.")
+)
+
+
+def case(tag, title, summary, key, link):
+    return card(img(key) + eb(tag) + h(3, title) + small(summary) + f'<!-- wp:paragraph --><p><a href="{link}"><strong>Find out more →</strong></a></p><!-- /wp:paragraph -->')
+
+
+pages["work"] = (
+    hero("Work", "Selected projects", "Websites and systems we've designed, built and look after, including our own products.")
+    + sec(grid(
+        case("Product · SaaS", "Fleet Halo", "HGV maintenance and compliance platform: PMI planning, driver checks, defects and DVSA-ready records for UK fleets.", "fh-dash", "/products/"),
+        case("Product · SaaS", "Plant Safe", "Machinery inspection and maintenance records for engineering sites, with tablet job sheets and audit-ready reports.", "ps-cal", "/products/"),
+        card(eb("Client website") + h(3, "Linter Interiors") + small("[What we built and the result]")), minw="20rem"), "mist")
+    + cta("Want to be next?", "Tell us about your project and we'll show you what's possible.")
+)
+
+pages["about"] = (
+    hero("About", "Local, independent and hands-on",
+         "Hosts365 Web Services is a small North East studio based in Sedgefield, County Durham. No account managers or call centres: you work directly with the developer building your site or system, from first chat to long after launch.")
+    + sec(wide(h(2, "Why we're different") + ul(["We build and run our own software products, Fleet Halo and Plant Safe",
+                                                  "Real experience of health, safety and compliance, not just code",
+                                                  "Plain English, honest advice and no lock-in", "UK hosting, support and backups as standard"])), "mist")
+    + cta("Let's talk", "Tell us what you need and we'll come back to you within one working day.")
+)
+
+pages["contact"] = (
+    hero("Contact", "Start a project", "Tell us a little about what you need and we'll come back to you within one working day.")
+    + sec(grid(card(h(3, "Send us a message") + '<!-- wp:shortcode -->[contact-form-7 id="f60bc97" title="Common Contact Form"]<!-- /wp:shortcode -->'),
+               card(h(3, "Other ways to reach us") + small('<strong>Phone</strong><br><a href="tel:07356071397">07356 071397</a>')
+                    + small('<strong>Email</strong><br><a href="mailto:admin@hosts365.co.uk">admin@hosts365.co.uk</a>')
+                    + small("<strong>Address</strong><br>26 Saddler Drive, Sedgefield, County Durham, TS21 2BF")), minw="22rem"), "mist")
+)
+
+titles = {"business": "Business", "home-personal": "Home &amp; Personal", "products": "Products", "work": "Work", "about": "About", "contact": "Contact"}
+for slug, body in pages.items():
+    with open(f"{THEME}/page-{slug}.php", "w") as f:
+        f.write(f"<?php\n/**\n * Title: Page: {titles[slug]}\n * Slug: hosts365/page-{slug}\n * Categories: hosts365\n * Inserter: false\n */\n?>\n{body}\n")
+
+# Homepage products band with screenshots
+def band_card(name, bold, lead, feats, url, key):
+    return card(img(key) + wordmark(name, bold, True) + p(lead, "line", "medium") + ul(feats, "#E2E8F0")
+                + f'<!-- wp:paragraph --><p><a href="{url}" style="color:#FFFFFF"><strong>Visit {url[8:]} ↗</strong></a></p><!-- /wp:paragraph -->')
+
+band = sec(wide(eb("Our products") + h(2, "We don't just build software for clients. We run our own.", True)
+                + p("Fleet Halo and Plant Safe came out of hands-on health, safety and compliance work. Both are live subscription web platforms used by UK businesses, built with the same skills we bring to your project.", "line"))
+           + grid(band_card("Fleet ", "Halo", "HGV maintenance and compliance for UK hauliers, own-account fleets and garages.",
+                            ["PMI planner with brake test records", "Driver walkaround checks that work offline", "Defect tracking and DVSA inspection packs"], "https://fleet-halo.co.uk", "fh-dash"),
+                  band_card("Plant", "Safe", "Inspection and maintenance records for UK engineering and manufacturing sites.",
+                            ["Tablet job sheets for PUWER, LOLER and pressure systems", "Locked, signed records ready for ISO audits", "Service calendar and repeat-fault reporting"], "https://plant-safe.co.uk", "ps-cal"),
+                  minw="22rem"), "midnight")
+with open(f"{THEME}/products.php", "w") as f:
+    f.write("<?php\n/**\n * Title: Our products band\n * Slug: hosts365/products\n * Categories: hosts365\n */\n?>\n" + band + "\n")
+print("built")
