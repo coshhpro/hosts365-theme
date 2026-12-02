@@ -3,7 +3,11 @@ import json
 
 THEME = "/home/claude/hosts365-theme/patterns"
 UP = "/wp-content/uploads/2026/12/"
+TH = lambda f: "<?php echo esc_url( get_theme_file_uri( 'assets/img/" + f + "' ) ); ?>"
 IMG = {
+    "fh-real": (TH("fleet-halo-dashboard.webp"), "Fleet Halo dashboard: fleet availability, VOR, safety inspections, defects and brake tests"),
+    "site-fh": (TH("site-fleet-halo.webp"), "The fleet-halo.co.uk website, designed and built by Hosts365"),
+    "site-ps": (TH("site-plant-safe.webp"), "The plant-safe.co.uk website, designed and built by Hosts365"),
     "fh-dash": (UP + "Fleet-Halo-dashboard.webp", "Fleet Halo dashboard showing fleet availability, VOR, PMIs due and open defects"),
     "fh-plan": (UP + "Fleet-Halo-PMI-planner.webp", "Fleet Halo PMI planner by ISO week"),
     "fh-pmi": (UP + "Fleet-Halo-PMI-on-tablet.webp", "Fleet Halo PMI inspection sheet on a tablet"),
@@ -99,7 +103,7 @@ pages["business"] = (
         card(h(3, "Integrations") + small("Connect the tools you already use so data is entered once, not three times."))), "mist")
     + sec(split(eb("Proof, not promises") + h(2, "We build and run our own business software")
                 + p('Fleet Halo keeps HGV fleets DVSA-ready. Plant Safe gives engineering sites audit-ready inspection records. Both are live subscription platforms, so we know what it takes to build software people rely on every day.')
-                + btn("See our products →", "/products/"), img("fh-dash")))
+                + btn("See our products →", "/products/"), img("fh-real")))
     + sec(grid(
         card(h(3, "You work with the developer") + small("No account managers. The person you talk to builds it.")),
         card(h(3, "Real industry experience") + small("Built by someone who works in health, safety and compliance, not just code.")),
@@ -136,7 +140,7 @@ pages["products"] = (
     + product("Fleet ", "Halo", "https://fleet-halo.co.uk", "HGV maintenance and compliance in one place: every vehicle inspected, every check on record.",
               ["PMI planner by ISO week, with brake test records", "Digital PMI sheets with photos and signatures", "Driver walkaround checks on the phone, offline",
                "Defect tracking, MOT data and recall matching", "Inspection packs ready for DVSA visits"],
-              "UK hauliers, own-account fleets, transport managers and garages.", True, "fh-dash", ["fh-plan", "fh-pmi", "fh-drv"], False)
+              "UK hauliers, own-account fleets, transport managers and garages.", True, "fh-real", ["fh-plan", "fh-pmi", "fh-drv"], False)
     + product("Plant", "Safe", "https://plant-safe.co.uk", "Inspection and maintenance records for machinery, ready for any audit.",
               ["Tablet job sheets with per-machine checklists", "Locked, numbered, signed records as PDF or CSV", "Colour-coded service calendar",
                "Failure trends and repeat-fault flagging", "QR labels and fitter PIN logins"],
@@ -150,10 +154,12 @@ def case(tag, title, summary, key, link):
 
 
 pages["work"] = (
-    hero("Work", "Selected projects", "Websites and systems we've designed, built and look after, including our own products.")
+    hero("Work", "Selected projects", "Websites and software we've designed, built and look after, including our own products and the websites that sell them.")
     + sec(grid(
-        case("Product · SaaS", "Fleet Halo", "HGV maintenance and compliance platform: PMI planning, driver checks, defects and DVSA-ready records for UK fleets.", "fh-dash", "/products/"),
-        case("Product · SaaS", "Plant Safe", "Machinery inspection and maintenance records for engineering sites, with tablet job sheets and audit-ready reports.", "ps-cal", "/products/"),
+        case("Software · SaaS platform", "Fleet Halo", "HGV maintenance and compliance platform: PMI planning, driver checks, defects and DVSA-ready records for UK fleets.", "fh-real", "/products/"),
+        case("Website", "fleet-halo.co.uk", "Fast, search-friendly marketing site with live demo, pricing and free-trial sign-up.", "site-fh", "https://fleet-halo.co.uk"),
+        case("Software · SaaS platform", "Plant Safe", "Machinery inspection and maintenance records for engineering sites, with tablet job sheets and audit-ready reports.", "ps-cal", "/products/"),
+        case("Website", "plant-safe.co.uk", "Product website with feature tour, AI assistant walkthrough, pricing and trial sign-up.", "site-ps", "https://plant-safe.co.uk"),
         card(eb("Client website") + h(3, "Linter Interiors") + small("[What we built and the result]")), minw="20rem"), "mist")
     + cta("Want to be next?", "Tell us about your project and we'll show you what's possible.")
 )
@@ -188,7 +194,7 @@ def band_card(name, bold, lead, feats, url, key):
 band = sec(wide(eb("Our products") + h(2, "We don't just build software for clients. We run our own.", True)
                 + p("Fleet Halo and Plant Safe came out of hands-on health, safety and compliance work. Both are live subscription web platforms used by UK businesses, built with the same skills we bring to your project.", "line"))
            + grid(band_card("Fleet ", "Halo", "HGV maintenance and compliance for UK hauliers, own-account fleets and garages.",
-                            ["PMI planner with brake test records", "Driver walkaround checks that work offline", "Defect tracking and DVSA inspection packs"], "https://fleet-halo.co.uk", "fh-dash"),
+                            ["PMI planner with brake test records", "Driver walkaround checks that work offline", "Defect tracking and DVSA inspection packs"], "https://fleet-halo.co.uk", "fh-real"),
                   band_card("Plant", "Safe", "Inspection and maintenance records for UK engineering and manufacturing sites.",
                             ["Tablet job sheets for PUWER, LOLER and pressure systems", "Locked, signed records ready for ISO audits", "Service calendar and repeat-fault reporting"], "https://plant-safe.co.uk", "ps-cal"),
                   minw="22rem"), "midnight")
