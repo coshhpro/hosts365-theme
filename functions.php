@@ -63,3 +63,24 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Brand the WordPress log-in screen with the Hosts365 logo.
+ */
+add_action(
+	'login_enqueue_scripts',
+	function () {
+		$logo = get_theme_file_uri( 'assets/brand/hosts365-logo.svg' );
+		?>
+		<style>
+			body.login { background: #F8FAFC; }
+			#login h1 a { background-image: url('<?php echo esc_url( $logo ); ?>'); background-size: contain; background-position: center; width: 240px; height: 56px; }
+			.login .button-primary { background: #2347E0; border-color: #2347E0; }
+			.login .button-primary:hover, .login .button-primary:focus { background: #1A35AD; border-color: #1A35AD; }
+			.login #nav a, .login #backtoblog a { color: #475569; }
+		</style>
+		<?php
+	}
+);
+add_filter( 'login_headerurl', fn() => home_url( '/' ) );
+add_filter( 'login_headertext', fn() => 'Hosts365' );
