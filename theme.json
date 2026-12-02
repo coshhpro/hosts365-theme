@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "midnight", "name": "Midnight", "color": "#0B1424" },
+				{ "slug": "cobalt", "name": "Cobalt", "color": "#2347E0" },
+				{ "slug": "cobalt-dark", "name": "Cobalt dark", "color": "#1A35AD" },
+				{ "slug": "sky", "name": "Sky", "color": "#7D97FF" },
+				{ "slug": "slate", "name": "Slate", "color": "#475569" },
+				{ "slug": "line", "name": "Line", "color": "#E2E8F0" },
+				{ "slug": "mist", "name": "Mist", "color": "#F8FAFC" },
+				{ "slug": "navy-card", "name": "Navy card", "color": "#131F36" },
+				{ "slug": "white", "name": "White", "color": "#FFFFFF" }
+			]
+		},
+		"layout": { "contentSize": "760px", "wideSize": "1200px" },
+		"spacing": {
+			"units": ["px", "rem", "%", "vw"],
+			"spacingSizes": [
+				{ "slug": "20", "name": "XS", "size": "0.75rem" },
+				{ "slug": "30", "name": "S", "size": "1.25rem" },
+				{ "slug": "40", "name": "M", "size": "2rem" },
+				{ "slug": "50", "name": "L", "size": "3rem" },
+				{ "slug": "60", "name": "XL", "size": "clamp(3.5rem, 7vw, 6.5rem)" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"slug": "inter", "name": "Inter",
+					"fontFamily": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+					"fontFace": [{ "fontFamily": "Inter", "fontWeight": "100 900", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/inter-var.woff2"] }]
+				},
+				{
+					"slug": "space-grotesk", "name": "Space Grotesk",
+					"fontFamily": "'Space Grotesk', Inter, sans-serif",
+					"fontFace": [{ "fontFamily": "Space Grotesk", "fontWeight": "300 700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/space-grotesk-var.woff2"] }]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.875rem", "fluid": false },
+				{ "slug": "medium", "name": "Medium", "size": "1.0625rem", "fluid": false },
+				{ "slug": "large", "name": "Large", "size": "1.1875rem", "fluid": { "min": "1.0625rem", "max": "1.1875rem" } },
+				{ "slug": "x-large", "name": "XL", "size": "1.75rem", "fluid": { "min": "1.375rem", "max": "1.75rem" } },
+				{ "slug": "xx-large", "name": "XXL", "size": "2.75rem", "fluid": { "min": "2rem", "max": "2.75rem" } },
+				{ "slug": "display", "name": "Display", "size": "4rem", "fluid": { "min": "2.5rem", "max": "4rem" } }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|white", "text": "var:preset|color|midnight" },
+		"typography": { "fontFamily": "var:preset|font-family|inter", "fontSize": "var:preset|font-size|medium", "lineHeight": "1.6" },
+		"spacing": { "padding": { "left": "2rem", "right": "2rem" }, "blockGap": "1.5rem" },
+		"elements": {
+			"heading": {
+				"typography": { "fontFamily": "var:preset|font-family|space-grotesk", "fontWeight": "600", "lineHeight": "1.1", "letterSpacing": "-0.02em" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|display", "lineHeight": "1.04" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"link": {
+				"color": { "text": "var:preset|color|cobalt" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "color": { "text": "var:preset|color|cobalt-dark" } }
+			},
+			"button": {
+				"color": { "background": "var:preset|color|cobalt", "text": "var:preset|color|white" },
+				"border": { "radius": "10px" },
+				"typography": { "fontWeight": "600", "fontSize": "0.9375rem" },
+				"spacing": { "padding": { "top": "0.85rem", "bottom": "0.85rem", "left": "1.4rem", "right": "1.4rem" } },
+				":hover": { "color": { "background": "var:preset|color|cobalt-dark", "text": "var:preset|color|white" } }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

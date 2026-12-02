@@ -1,0 +1,35 @@
+/* Hosts365 brand extras that theme.json can't express. */
+
+/* Logo: lowercase "hosts" + 365 tile */
+.h365-logo { display: inline-flex; align-items: center; gap: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1.5rem; letter-spacing: -0.03em; color: #0B1424; text-decoration: none; line-height: 1; }
+.h365-logo .tile { background: #2347E0; color: #FFFFFF; border-radius: 7px; padding: 3px 7px 4px; font-weight: 700; }
+.h365-logo:hover { color: #0B1424; }
+.h365-logo.is-inverse { color: #FFFFFF; }
+.h365-logo.is-inverse .tile { background: #FFFFFF; color: #0B1424; }
+
+/* Eyebrow labels */
+.is-style-eyebrow { font-size: 0.875rem !important; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #2347E0; }
+.has-midnight-background-color .is-style-eyebrow { color: #93A8FF; }
+
+/* Cards */
+.h365-card { border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; }
+.has-midnight-background-color .h365-card { background: #131F36; border-color: #1E2D4A; }
+
+/* Secondary (outline) button */
+.wp-block-button.is-style-outline .wp-block-button__link { background: transparent; color: #0B1424; border: 1px solid #CBD5E1; }
+.wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: #0B1424; }
+
+/* Small pill link for the VPN store */
+.h365-pill a { font-size: 0.8125rem; color: #64748B; border: 1px solid #E2E8F0; border-radius: 999px; padding: 4px 10px; }
+
+/* Header nav */
+.h365-header .wp-block-navigation a { color: #334155; font-weight: 500; }
+.h365-header .wp-block-navigation a:hover { color: #0B1424; }
+.h365-header { border-bottom: 1px solid #E2E8F0; }
+
+/* Footer links */
+.h365-footer a { color: #94A3B8; }
+.h365-footer a:hover { color: #FFFFFF; }
+
+/* Accessible focus */
+:where(a, button, input, select, textarea):focus-visible { outline: 2px solid #2347E0; outline-offset: 2px; }
