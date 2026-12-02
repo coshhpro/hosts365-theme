@@ -239,3 +239,6 @@ add_filter(
 	10,
 	2
 );
+
+// Contact Form 7: don't wrap our form markup in auto <p>/<br> tags.
+add_filter( 'wpcf7_autop_or_not', '__return_false' );

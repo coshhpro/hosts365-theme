@@ -142,3 +142,28 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 
 /* Contact form honeypot: hidden from people, visible to bots */
 .h365-hp { position: absolute !important; left: -10000px !important; top: auto !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
+/* Project enquiry form */
+.h365-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; }
+.h365-f--full { grid-column: 1 / -1; }
+@media (max-width: 640px) { .h365-fgrid { grid-template-columns: 1fr; } }
+.h365-label { display: block; font-size: 0.875rem; font-weight: 600; color: #334155; margin-bottom: 0.5rem; }
+.h365-fgrid .req { color: #2347E0; }
+.wpcf7 select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23475569' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+.h365-chips .wpcf7-list-item { display: inline-block; margin: 0 0.5rem 0.5rem 0; }
+.h365-chips .wpcf7-list-item label { display: inline-flex; align-items: center; cursor: pointer; font-weight: 500; }
+.h365-chips .wpcf7-list-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.h365-chips .wpcf7-list-item-label { display: inline-block; padding: 0.55rem 1rem; border: 1.5px solid #CBD5E1; border-radius: 999px; background: #fff; color: #334155; font-size: 0.9rem; transition: all .15s; }
+.h365-chips .wpcf7-list-item label:hover .wpcf7-list-item-label { border-color: #2347E0; }
+.h365-chips input:checked + .wpcf7-list-item-label { background: #2347E0; border-color: #2347E0; color: #fff; }
+.h365-chips input:focus-visible + .wpcf7-list-item-label { box-shadow: 0 0 0 3px rgba(35, 71, 224, 0.25); }
+.h365-f--submit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.h365-f-note { font-size: 0.875rem; color: #475569; }
+.h365-f-note a { color: #2347E0; font-weight: 600; }
+
+/* WhatsApp message button */
+.h365-wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 999; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.1rem 0.75rem 0.9rem; border-radius: 999px; background: #25D366; color: #fff !important; font: 600 0.95rem/1 Inter, sans-serif; text-decoration: none !important; box-shadow: 0 8px 24px rgba(11, 20, 36, 0.22); transition: transform .15s, box-shadow .15s; }
+.h365-wa:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(11, 20, 36, 0.28); }
+.h365-wa svg { width: 22px; height: 22px; flex: none; }
+@media (max-width: 640px) { .h365-wa { right: 1rem; bottom: 1rem; padding: 0.8rem; } .h365-wa span { display: none; } }
+@media print { .h365-wa { display: none; } }
