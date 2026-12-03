@@ -208,3 +208,21 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 .h365-ndw-note { display: none; margin-top: 0.75rem; padding: 0.85rem 1rem; border-radius: 12px; background: #FBF7F1; border: 1px solid #EFE6DA; font-size: 0.9rem; color: #334155; }
 .h365-ndw-note.is-on { display: block; }
 .h365-ndw-note a { color: #B93D0C; font-weight: 700; }
+
+/* FAQ accordions (local pages) */
+.h365-faq { border-bottom: 1px solid #E2E8F0; padding: 1rem 0; }
+.h365-faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; color: #0B1424; list-style: none; position: relative; padding-right: 2rem; }
+.h365-faq summary::-webkit-details-marker { display: none; }
+.h365-faq summary::after { content: "+"; position: absolute; right: 0.25rem; top: -0.1rem; font-size: 1.4rem; color: #2347E0; transition: transform .2s; }
+.h365-faq[open] summary::after { transform: rotate(45deg); }
+.h365-faq p { margin: 0.75rem 0 0; color: #475569; line-height: 1.65; }
+
+/* Insights (blog) */
+.h365-post-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.75rem; height: 100%; transition: box-shadow .15s, transform .15s; }
+.h365-post-card:hover { box-shadow: 0 12px 30px rgba(11,20,36,.08); transform: translateY(-2px); }
+.h365-post-card .wp-block-post-title a { text-decoration: none; color: #0B1424; }
+.h365-post-card .wp-block-post-title a:hover { color: #2347E0; }
+.single-post .wp-block-post-content { font-size: 1.075rem; line-height: 1.75; }
+.single-post .wp-block-post-content h2 { margin-top: 2.25rem; }
+.single-post .wp-block-post-content ul li, .single-post .wp-block-post-content ol li { margin-bottom: 0.4rem; }
+.h365-callout { background: #F8FAFC; border-left: 4px solid #2347E0; border-radius: 10px; padding: 1.1rem 1.35rem; }

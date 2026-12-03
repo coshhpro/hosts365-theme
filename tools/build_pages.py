@@ -220,6 +220,74 @@ pages["work"] = (
     + cta("Want to be next?", "Tell us about your project and we'll show you what's possible.")
 )
 
+def faq(items):
+    out = wide(h(2, "Questions people ask"))
+    qs = "".join(f'<!-- wp:details --><details class="wp-block-details h365-faq"><summary>{q}</summary><!-- wp:paragraph --><p>{a}</p><!-- /wp:paragraph --></details><!-- /wp:details -->' for q, a in items)
+    return out + wide(qs)
+
+
+def local_page(area, h1, intro, towns, why, proof_cards, faqs, cta_head):
+    return (
+        hero(f"Web design &amp; software · {area}", h1, intro, ("Tell us about your project →", "/contact/"))
+        + sec(wide(h(2, "What we can do for you")) + grid(
+            card(h(3, "Business websites") + small("Fast, professional sites that bring in enquiries, built around your business rather than a template.") + '<!-- wp:paragraph --><p><a href="/business/"><strong>For business →</strong></a></p><!-- /wp:paragraph -->'),
+            card(h(3, "Online shops") + small("Bespoke ecommerce with card, Apple Pay and Google Pay checkout, delivery options and order tracking.") + '<!-- wp:paragraph --><p><a href="/work/"><strong>See GBS247 →</strong></a></p><!-- /wp:paragraph -->'),
+            card(h(3, "Web apps &amp; systems") + small("Booking, job tracking, inspections or records: software that replaces the spreadsheets and paper.") + '<!-- wp:paragraph --><p><a href="/products/"><strong>See our own software →</strong></a></p><!-- /wp:paragraph -->'),
+            card(h(3, "Simple sites on a budget") + small("Sole trader or small local business? Our sister service Next Day Website gets you live within 24 hours.") + '<!-- wp:paragraph --><p><a href="https://nextdaywebsite.co.uk" target="_blank" rel="noopener"><strong>Next Day Website ↗</strong></a></p><!-- /wp:paragraph -->'),
+            minw="15rem"), "mist")
+        + sec(wide(eb("Why local matters") + h(2, why[0]) + p(why[1]) + p(f"<strong>Areas we cover include:</strong> {towns}", s="medium")))
+        + sec(wide(h(2, "Recent work")) + grid(*proof_cards, minw="20rem"), "mist")
+        + sec(faq(faqs))
+        + cta(cta_head, "Tell us what you need. You'll hear back from the developer, usually within one working day.")
+    )
+
+
+pages["web-design-durham"] = local_page(
+    "County Durham",
+    "Web design and bespoke software in County Durham",
+    "Hosts365 is based in Sedgefield. We design, build and look after websites, online shops and web apps for businesses and individuals across County Durham, and you deal directly with the person building it.",
+    "Durham City, Sedgefield, Newton Aycliffe, Spennymoor, Bishop Auckland, Ferryhill, Chester-le-Street, Peterlee, Seaham, Consett and the villages in between.",
+    ("A developer down the road, not a call centre",
+     "Being in County Durham means we can meet you, see how your business actually runs and build around it. It also means that when something needs changing after launch, you know exactly who to ring. Our own products, Fleet Halo and Plant Safe, were built here too, out of years of hands-on health, safety and compliance work in County Durham industry."),
+    [case("Software · Built in County Durham", "Fleet Halo", "HGV maintenance and compliance platform used by UK fleets: PMI planning, driver checks, defects and DVSA-ready records.", "fh-real", "/products/"),
+     case("Software · Built in County Durham", "Plant Safe", "Machinery inspection and maintenance records for engineering and manufacturing sites, ready for audit.", "ps-cal", "/products/")],
+    [("Do you only work with businesses in County Durham?", "No. Most of our clients are in the North East, but we work with businesses across the UK. Being local just makes it easy to meet in person when it helps."),
+     ("Can you take over and improve my existing website?", "Yes. We can fix, speed up and modernise an existing site, or rebuild it if that is the better option. We will tell you honestly which makes more sense."),
+     ("Do you look after the website once it is live?", "Yes. We handle UK hosting, security updates, backups and changes, so you are never left on your own with it."),
+     ("What if I just need a simple website quickly?", "Our sister service, Next Day Website, is built for exactly that: a simple, professional site for local businesses, live within 24 hours.")],
+    "Based in County Durham? Let's talk.")
+
+pages["web-design-teesside"] = local_page(
+    "Teesside",
+    "Web design, online shops and web apps for Teesside businesses",
+    "From Middlesbrough to Stockton, Hartlepool and Redcar, we build websites, ecommerce and bespoke web systems for Teesside businesses, and stay on hand once they're live.",
+    "Middlesbrough, Stockton-on-Tees, Hartlepool, Redcar, Billingham, Thornaby, Yarm, Ingleby Barwick, Guisborough, Wynyard and Eaglescliffe.",
+    ("Recent Teesside projects you can look at today",
+     "We have built for businesses right across Teesside, from a Middlesbrough online shop that dispatches the same day to a Wynyard interiors studio. We're based a short drive away in Sedgefield, so meeting up to plan your project is easy."),
+    [case("Client ecommerce · Middlesbrough", "GBS247", "Bespoke online shop for a car-accessories business: vehicle part finder, Stripe checkout with Apple Pay and Google Pay, shipping and order tracking.", "site-gbs", "https://gbs247.co.uk"),
+     case("Client website · Wynyard", "Linter Interiors", "Elegant site for a family-run interiors studio, with project gallery and consultation enquiries. \"Love my new website... a lot faster than my old website.\"", "site-li", "https://linterinteriors.co.uk")],
+    [("Can you build an online shop for my Teesside business?", "Yes. GBS247 in Middlesbrough is a good example: a bespoke shop with a vehicle part finder, card, Apple Pay and Google Pay checkout, delivery options and order tracking."),
+     ("Will my website work properly on phones?", "Every site we build is designed for phones first, then tablets and computers, because that is how most local customers will find you."),
+     ("Do you help with getting found on Google?", "Yes. Every site is built with the Google basics done properly: fast loading, clear page titles and descriptions, and your business details marked up for search."),
+     ("Can you build something more than a website?", "Yes. We build web apps and systems such as booking, job tracking and inspection records, and we run our own software products, Fleet Halo and Plant Safe.")],
+    "On Teesside? Tell us about your project.")
+
+pages["web-design-darlington"] = local_page(
+    "Darlington",
+    "Web design and bespoke web systems in Darlington",
+    "We design and build websites, online shops and web apps for Darlington businesses, from sole traders to transport and engineering firms, and look after them once they're live.",
+    "Darlington town centre, Newton Aycliffe, Heighington, Hurworth, Middleton St George, Croft-on-Tees and Barnard Castle.",
+    ("Built for the kind of businesses Darlington runs on",
+     "Darlington has a strong base of transport, logistics and engineering firms, and that is exactly where our own software comes from. Fleet Halo keeps HGV fleets DVSA-ready and Plant Safe keeps machinery inspections audit-ready. If your business needs a website or a system that fits how you actually work, we're a short drive away in Sedgefield."),
+    [case("Software · Transport &amp; logistics", "Fleet Halo", "PMI planning, driver walkaround checks, defect tracking and DVSA inspection packs for hauliers and own-account fleets.", "fh-real", "/products/"),
+     case("Client ecommerce", "GBS247", "Bespoke online shop with vehicle part finder, Stripe checkout and same-day dispatch built in.", "site-gbs", "https://gbs247.co.uk")],
+    [("Do you work with transport and logistics companies?", "Yes, it's an area we know well. Fleet Halo, our HGV maintenance and compliance platform, came out of hands-on compliance work, and we can build websites and systems for operators of any size."),
+     ("How long does a website take?", "It depends on the size of the project. A straightforward business website is usually a few weeks from first conversation to launch, and we'll give you a clear timeline before we start."),
+     ("Can I update the website myself?", "Yes. We set it up so you can change text and photos easily, and show you how. If you'd rather we did it, we can."),
+     ("What if I need something simple and quick?", "Our sister service Next Day Website builds simple, professional sites for local businesses, live within 24 hours.")],
+    "In Darlington? Let's talk about your project.")
+
+
 pages["about"] = (
     hero("About", "Local, independent and hands-on",
          "Hosts365 Web Services is a small North East studio based in Sedgefield, County Durham. No account managers or call centres: you work directly with the developer building your site or system, from first chat to long after launch.")
@@ -237,7 +305,7 @@ pages["contact"] = (
                     + small("<strong>Address</strong><br>26 Saddler Drive, Sedgefield, County Durham, TS21 2BF")), minw="28rem"), "mist")
 )
 
-titles = {"business": "Business", "home-personal": "Home &amp; Personal", "products": "Products", "work": "Work", "about": "About", "contact": "Contact"}
+titles = {"business": "Business", "home-personal": "Home &amp; Personal", "products": "Products", "work": "Work", "about": "About", "contact": "Contact", "web-design-durham": "Web design County Durham", "web-design-teesside": "Web design Teesside", "web-design-darlington": "Web design Darlington"}
 for slug, body in pages.items():
     with open(f"{THEME}/page-{slug}.php", "w") as f:
         f.write(f"<?php\n/**\n * Title: Page: {titles[slug]}\n * Slug: hosts365/page-{slug}\n * Categories: hosts365\n * Inserter: false\n */\n?>\n{body}\n")

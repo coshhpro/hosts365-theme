@@ -99,6 +99,10 @@ function hosts365_meta_description() {
 		'contact'       => 'Start a project with Hosts365. Call 07356 053702 or email admin@hosts365.co.uk.',
 		'our-plans'     => 'Hosts365 VPN plans: monthly, six-month and annual subscriptions with servers in dozens of countries.',
 		'server-list'   => 'The full list of Hosts365 VPN server locations.',
+		'web-design-durham'     => 'Web design, online shops and bespoke web apps in County Durham, from a Sedgefield developer you deal with directly. Websites built, hosted and looked after.',
+		'web-design-teesside'   => 'Web design, ecommerce and web apps for Teesside businesses in Middlesbrough, Stockton, Hartlepool and Redcar, built and looked after by Hosts365.',
+		'web-design-darlington' => 'Web design and bespoke web systems for Darlington businesses, from sole traders to transport and engineering firms. Built and looked after by Hosts365.',
+		'insights'              => 'Practical guides from Hosts365 on websites, getting found on Google, and compliance software for fleets and engineering sites.',
 	);
 	if ( is_front_page() ) {
 		return $map[''];
@@ -128,7 +132,7 @@ add_action(
 		if ( $desc ) {
 			printf( "<meta property=\"og:description\" content=\"%s\">\n", esc_attr( $desc ) );
 		}
-		if ( is_front_page() || is_page( array( 'about', 'contact' ) ) ) {
+		if ( is_front_page() || is_page( array( 'about', 'contact', 'web-design-durham', 'web-design-teesside', 'web-design-darlington' ) ) ) {
 			$data = array(
 				'@context'    => 'https://schema.org',
 				'@type'       => 'ProfessionalService',
@@ -262,4 +266,34 @@ add_action(
 		</script>
 		<?php
 	}
+);
+
+/**
+ * Insights articles: description from the excerpt, plus Article details for search and AI tools.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! is_singular( 'post' ) ) {
+			return;
+		}
+		$id   = get_queried_object_id();
+		$desc = wp_strip_all_tags( get_the_excerpt( $id ) );
+		if ( $desc ) {
+			printf( "<meta name=\"description\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n", esc_attr( $desc ), esc_attr( $desc ) );
+		}
+		$data = array(
+			'@context'      => 'https://schema.org',
+			'@type'         => 'Article',
+			'headline'      => get_the_title( $id ),
+			'description'   => $desc,
+			'datePublished' => get_the_date( 'c', $id ),
+			'dateModified'  => get_the_modified_date( 'c', $id ),
+			'mainEntityOfPage' => get_permalink( $id ),
+			'author'        => array( '@type' => 'Person', 'name' => 'Ken Waugh' ),
+			'publisher'     => array( '@type' => 'Organization', 'name' => 'Hosts365 Web Services Limited', 'logo' => array( '@type' => 'ImageObject', 'url' => get_theme_file_uri( 'assets/brand/hosts365-logo.png' ) ) ),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	},
+	3
 );
