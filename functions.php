@@ -242,3 +242,24 @@ add_filter(
 
 // Contact Form 7: don't wrap our form markup in auto <p>/<br> tags.
 add_filter( 'wpcf7_autop_or_not', '__return_false' );
+
+/**
+ * Enquiry form: when "Simple budget website" is picked, point people to Next Day Website.
+ */
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! is_page( 'contact' ) ) {
+			return;
+		}
+		?>
+		<script>
+		document.addEventListener('change', function (e) {
+			if (!e.target.matches('input[name="project-type"]')) return;
+			var note = document.querySelector('.h365-ndw-note');
+			if (note) note.classList.toggle('is-on', e.target.value === 'Simple budget website');
+		});
+		</script>
+		<?php
+	}
+);

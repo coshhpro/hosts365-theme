@@ -102,6 +102,42 @@ def testimonial(text, who, role):
 LYNSEY = testimonial("Love my new website, easy to upload and change my photographs and the site is a lot faster than my old website. Hosts365 were great to work with, understood the project and nothing was too much trouble, and I am picky, as they would agree :) Thanks so much, I love it.",
                      "Lynsey", "Linter Interiors, Wynyard")
 
+
+NDW_URL = "https://nextdaywebsite.co.uk"
+NDW_MARK = "/wp-content/themes/hosts365/assets/brand/ndw-mark.svg"
+
+
+def ndw_band(eyebrow="On a budget?", heading="Just need a simple website, fast?"):
+    """Sister-brand promo for Next Day Website. Deliberately shows no price on Hosts365."""
+    html = (
+        '<div class="ndw-band">'
+        '<div class="ndw-copy">'
+        f'<p class="ndw-brand"><img src="{NDW_MARK}" alt="" width="40" height="40"> Next Day <strong>Website</strong></p>'
+        f'<p class="ndw-eyebrow">{eyebrow}</p>'
+        f'<h2 class="ndw-h">{heading}</h2>'
+        '<p class="ndw-lead">Our sister service, Next Day Website, gets local businesses online on a budget. '
+        'You send your details, we build the site, and it\'s live within 24 hours.</p>'
+        '<ul class="ndw-ticks"><li>Up to five pages, built for you</li><li>Your own .co.uk domain, hosting and business email</li>'
+        '<li>Works on phones, with tap-to-call and directions</li><li>Free preview before you order, and no contract</li></ul>'
+        f'<p class="ndw-actions"><a class="ndw-btn" href="{NDW_URL}" target="_blank" rel="noopener">Visit nextdaywebsite.co.uk ↗</a>'
+        '<span class="ndw-note">Need something bespoke instead? <a href="/contact/">Talk to Hosts365</a>.</span></p>'
+        '</div>'
+        '<div class="ndw-visual" aria-hidden="true"><div class="ndw-frame"><div class="ndw-bar"><i></i><i></i><i></i></div>'
+        '<div class="ndw-page"><div class="ndw-hero"><span class="ndw-pill">Plumbing &amp; heating · Durham</span>'
+        '<b>Your business online by tomorrow.</b><span class="ndw-cta">Call now</span></div>'
+        '<div class="ndw-rows"><span></span><span></span><span></span></div></div></div>'
+        '<div class="ndw-live"><i></i><span><b>yourbusiness.co.uk</b>Live and taking enquiries</span></div></div>'
+        '</div>'
+    )
+    return f'<!-- wp:html -->{html}<!-- /wp:html -->'
+
+
+def ndw_card():
+    return card(f'<!-- wp:html --><p class="ndw-brand ndw-brand--sm"><img src="{NDW_MARK}" alt="" width="32" height="32"> Next Day <strong>Website</strong></p><!-- /wp:html -->'
+                + h(3, "Sole trader or small local business?")
+                + small("If you just need a simple, professional site quickly and on a budget, our sister service Next Day Website gets you live within 24 hours.")
+                + f'<!-- wp:paragraph --><p><a href="{NDW_URL}" target="_blank" rel="noopener"><strong>Visit nextdaywebsite.co.uk ↗</strong></a></p><!-- /wp:paragraph -->')
+
 pages = {}
 
 pages["business"] = (
@@ -120,6 +156,7 @@ pages["business"] = (
         card(h(3, "You work with the developer") + small("No account managers. The person you talk to builds it.")),
         card(h(3, "Real industry experience") + small("Built by someone who works in health, safety and compliance, not just code.")),
         card(h(3, "Looked after long-term") + small("UK hosting, updates, backups and changes handled once you're live."))), "mist")
+    + sec(grid(ndw_card(), minw="20rem"))
     + cta("Got a process that should be easier?", "Tell us how it works today. We'll tell you honestly whether software will help.")
 )
 
@@ -135,7 +172,8 @@ pages["home-personal"] = (
     + sec(wide(h(2, "Everything taken care of") + p("You get a finished website, not a box of parts. Every site comes with the essentials, and we stay on hand once it's live.")
                + ul(["Designed for you, not from a template", "Looks great on phones, tablets and computers", "Contact forms and enquiry emails set up",
                      "Found on Google with the basics done right", "Secure UK hosting, updates and backups", "Changes made for you when you need them"])))
-    + sec(LYNSEY, "mist")
+    + sec(ndw_band(), "mist")
+    + sec(LYNSEY)
     + cta("Ready for a website you're proud of?", "Tell us a bit about it and we'll come back with ideas, no obligation.")
 )
 
@@ -158,6 +196,7 @@ pages["products"] = (
               ["Tablet job sheets with per-machine checklists", "Locked, numbered, signed records as PDF or CSV", "Colour-coded service calendar",
                "Failure trends and repeat-fault flagging", "QR labels and fitter PIN logins"],
               "UK engineering and manufacturing sites working to PUWER, LOLER, ISO 9001 and 45001.", False, "ps-cal", ["ps-job", "ps-rec", "ps-trend"], True)
+    + sec(ndw_band("Also from Hosts365", "Next Day Website: budget websites for local businesses"), "mist")
     + cta("Need something built for your business?", "If our products are close but not quite right, we can build a system around how you work.")
 )
 
