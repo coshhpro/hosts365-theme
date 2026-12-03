@@ -12,3 +12,5 @@ deployment:
     - /bin/cp -n /home/hosts365co/staging.hosts365.co.uk/wp-content/uploads/2026/12/Fleet-Halo-*.webp /home/hosts365co/staging.hosts365.co.uk/wp-content/uploads/2026/12/PlantSafe-*.jpg /home/hosts365co/public_html/wp-content/uploads/2026/12/
     # AI search summary
     - /bin/cp public/llms.txt /home/hosts365co/public_html/llms.txt
+    # Clean up retired files
+    - /bin/rm -rf /home/hosts365co/public_html/wp-content/themes/hosts365/assets/tmp /home/hosts365co/staging.hosts365.co.uk/wp-content/themes/hosts365/assets/tmp
