@@ -534,3 +534,30 @@ add_filter(
 	},
 	20
 );
+
+/**
+ * VPN orders: logins are created automatically, so mark paid orders that only
+ * contain VPN plans as Completed instead of leaving them on Processing.
+ */
+add_filter(
+	'woocommerce_payment_complete_order_status',
+	function ( $status, $order_id, $order = null ) {
+		$order = $order ? $order : wc_get_order( $order_id );
+		if ( ! $order || 'processing' !== $status ) {
+			return $status;
+		}
+		$vpn = array( 21978, 22099, 22102 );
+		$items = $order->get_items();
+		if ( ! $items ) {
+			return $status;
+		}
+		foreach ( $items as $item ) {
+			if ( ! in_array( (int) $item->get_product_id(), $vpn, true ) ) {
+				return $status;
+			}
+		}
+		return 'completed';
+	},
+	10,
+	3
+);
