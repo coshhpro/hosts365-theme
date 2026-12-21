@@ -197,6 +197,7 @@ add_filter(
 	function ( $fields ) {
 		$t                  = time();
 		$fields['h365_ts'] = $t . '.' . hosts365_form_sig( $t );
+		$fields['h365_human'] = '';
 		return $fields;
 	}
 );
@@ -212,36 +213,165 @@ add_filter(
 		if ( $spam ) {
 			return $spam;
 		}
-		$reason = '';
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- CF7 handles the request; these are read-only checks.
-		$hp  = isset( $_POST['h365_website'] ) ? trim( wp_unslash( $_POST['h365_website'] ) ) : null;
-		$ts  = isset( $_POST['h365_ts'] ) ? sanitize_text_field( wp_unslash( $_POST['h365_ts'] ) ) : '';
-		$msg = isset( $_POST['your-message'] ) ? wp_unslash( $_POST['your-message'] ) : '';
-		// phpcs:enable
-		$parts = explode( '.', $ts );
-		if ( null === $hp ) {
-			$reason = 'Honeypot field missing';
-		} elseif ( '' !== $hp ) {
-			$reason = 'Honeypot field filled in';
-		} elseif ( 2 !== count( $parts ) || ! hash_equals( hosts365_form_sig( $parts[0] ), $parts[1] ) ) {
-			$reason = 'Missing or forged form timestamp';
-		} elseif ( time() - (int) $parts[0] < 3 ) {
-			$reason = 'Sent too quickly after the page loaded';
-		} elseif ( time() - (int) $parts[0] > 2 * DAY_IN_SECONDS ) {
-			$reason = 'Form page was more than 2 days old';
-		} elseif ( preg_match_all( '#https?://|www\.#i', $msg ) > 2 ) {
-			$reason = 'Too many links in the message';
-		}
+		$reason = hosts365_spam_reason();
 		if ( $reason ) {
 			if ( $submission && method_exists( $submission, 'add_spam_log' ) ) {
 				$submission->add_spam_log( array( 'agent' => 'hosts365', 'reason' => $reason ) );
 			}
+			hosts365_log_blocked( $reason );
 			return true;
 		}
 		return false;
 	},
 	10,
 	2
+);
+
+/**
+ * Why a contact-form submission looks like spam ('' if it looks genuine).
+ */
+function hosts365_spam_reason() {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- CF7 handles the request; these are read-only checks.
+	$get  = function ( $k ) {
+		return isset( $_POST[ $k ] ) ? trim( (string) wp_unslash( $_POST[ $k ] ) ) : null;
+	};
+	$hp      = $get( 'h365_website' );
+	$ts      = (string) $get( 'h365_ts' );
+	$human   = (string) $get( 'h365_human' );
+	$name    = (string) $get( 'your-name' );
+	$company = (string) $get( 'your-company' );
+	$email   = strtolower( (string) $get( 'your-email' ) );
+	$msg     = (string) $get( 'your-message' );
+	// phpcs:enable
+	$parts = explode( '.', $ts );
+	$all   = $name . ' ' . $company . ' ' . $msg;
+
+	if ( null === $hp ) {
+		return 'Honeypot field missing';
+	}
+	if ( '' !== $hp ) {
+		return 'Honeypot field filled in';
+	}
+	if ( 2 !== count( $parts ) || ! hash_equals( hosts365_form_sig( $parts[0] ), $parts[1] ) ) {
+		return 'Missing or forged form timestamp';
+	}
+	$age = time() - (int) $parts[0];
+	if ( $age < 5 ) {
+		return 'Sent too quickly after the page loaded';
+	}
+	if ( $age > 2 * DAY_IN_SECONDS ) {
+		return 'Form page was more than 2 days old';
+	}
+	// Real visitors' browsers fill this in when they click, tap or type on the page.
+	if ( ! hash_equals( hosts365_form_sig( 'human' . $parts[0] ), $human ) ) {
+		return 'No sign of a real person using the page';
+	}
+	if ( preg_match_all( '#https?://|www\.|\[url|<a\s#i', $msg ) > 1 ) {
+		return 'Links in the message';
+	}
+	if ( preg_match( '#https?://|www\.|\.(com|ru|xyz|top|info)\b|@#i', $name . ' ' . $company ) ) {
+		return 'Link or email address in the name or company';
+	}
+	if ( preg_match( '/[\x{0400}-\x{04FF}\x{4E00}-\x{9FFF}\x{3040}-\x{30FF}\x{AC00}-\x{D7AF}\x{0E00}-\x{0E7F}]/u', $all ) ) {
+		return 'Non-Latin script typical of spam';
+	}
+	if ( mb_strlen( preg_replace( '/\s+/', '', $msg ) ) < 15 ) {
+		return 'Message too short';
+	}
+	if ( '' !== $name && strtolower( $name ) === strtolower( $company ) && preg_match( '/^[a-z]{6,}$/i', $name ) ) {
+		return 'Random name and company';
+	}
+	$phrases = array(
+		'backlink', 'link building', 'guest post', 'first page of google', 'page 1 of google', 'rank your website',
+		'increase your traffic', 'website traffic', 'domain authority', 'seo services', 'seo package', 'seo audit for',
+		'white label', 'whitelabel', 'outsourc', 'virtual assistant', 'lead generation', 'leads for your business',
+		'app development company', 'offshore', 'crypto', 'bitcoin', 'forex', 'casino', 'betting', 'viagra', 'cialis',
+		'loan offer', 'business loan', 'merchant cash', 'unsubscribe', 'opt out', 'opt-out', 'not interested? reply',
+		'reply stop', 'this is not spam', 'explainer video', 'animated video', 'video for your website',
+		'google maps ranking', 'gmb ranking', 'reviews for your business', 'buy reviews', 'social media followers',
+		'whatsapp me at', 'telegram', 'aged domain', 'expired domain', 'dofollow', 'web traffic', 'ai chatbot for your website',
+		'i came across your website', 'i was checking your website', 'i noticed your website', 'your website is not ranking',
+		'your website could', 'redesign your website at', 'mailing list of', 'email list', 'database of contacts',
+	);
+	$lower = strtolower( $all );
+	foreach ( $phrases as $ph ) {
+		if ( false !== strpos( $lower, $ph ) ) {
+			return 'Sales-pitch phrase: ' . $ph;
+		}
+	}
+	$bad_domains = array( 'mailinator.', 'guerrillamail.', 'yopmail.', 'tempmail', 'temp-mail.', '10minutemail.', 'sharklasers.', 'trashmail.', 'getnada.', 'dispostable.', 'maildrop.' );
+	foreach ( $bad_domains as $d ) {
+		if ( false !== strpos( $email, $d ) ) {
+			return 'Disposable email address';
+		}
+	}
+	// No more than 3 enquiries an hour from one connection.
+	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key = 'h365_rate_' . md5( $ip );
+	$n   = (int) get_transient( $key );
+	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
+	if ( $n >= 3 ) {
+		return 'More than 3 enquiries in an hour from one connection';
+	}
+	return '';
+}
+
+/**
+ * Keep the last 100 blocked enquiries so genuine ones caught by mistake can be found
+ * (Tools › Blocked enquiries in wp-admin).
+ */
+function hosts365_log_blocked( $reason ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing
+	$f = function ( $k ) {
+		return isset( $_POST[ $k ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $k ] ) ) : '';
+	};
+	$entry = array(
+		'time'    => time(),
+		'reason'  => $reason,
+		'name'    => $f( 'your-name' ),
+		'company' => $f( 'your-company' ),
+		'email'   => $f( 'your-email' ),
+		'phone'   => $f( 'your-phone' ),
+		'type'    => $f( 'project-type' ),
+		'message' => mb_substr( $f( 'your-message' ), 0, 2000 ),
+	);
+	// phpcs:enable
+	$log = get_option( 'hosts365_blocked_enquiries', array() );
+	array_unshift( $log, $entry );
+	update_option( 'hosts365_blocked_enquiries', array_slice( $log, 0, 100 ), false );
+}
+
+add_action(
+	'admin_menu',
+	function () {
+		add_management_page(
+			'Blocked enquiries',
+			'Blocked enquiries',
+			'manage_options',
+			'hosts365-blocked',
+			function () {
+				$log = get_option( 'hosts365_blocked_enquiries', array() );
+				echo '<div class="wrap"><h1>Blocked enquiries</h1><p>Contact-form messages the spam filter stopped (the latest 100). If a genuine customer appears here, reply to them directly and tell Hosts365 support so the filter can be adjusted.</p>';
+				if ( ! $log ) {
+					echo '<p><em>Nothing blocked yet.</em></p></div>';
+					return;
+				}
+				echo '<table class="widefat striped"><thead><tr><th style="width:130px">When</th><th style="width:220px">Reason</th><th style="width:220px">From</th><th>Message</th></tr></thead><tbody>';
+				foreach ( $log as $e ) {
+					printf(
+						'<tr><td>%s</td><td>%s</td><td>%s<br>%s<br>%s</td><td>%s</td></tr>',
+						esc_html( wp_date( 'j M Y H:i', $e['time'] ) ),
+						esc_html( $e['reason'] ),
+						esc_html( trim( $e['name'] . ( $e['company'] ? ' (' . $e['company'] . ')' : '' ) ) ),
+						esc_html( $e['email'] ),
+						esc_html( $e['phone'] ),
+						nl2br( esc_html( $e['message'] ) )
+					);
+				}
+				echo '</tbody></table></div>';
+			}
+		);
+	}
 );
 
 // Contact Form 7: don't wrap our form markup in auto <p>/<br> tags.
@@ -296,4 +426,60 @@ add_action(
 		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	},
 	3
+);
+
+/**
+ * Contact form: a real visitor's click, tap or keypress fills in the "human" token.
+ * Most spam bots post the form without running the page's scripts, so they never get it.
+ */
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! function_exists( 'wpcf7' ) ) {
+			return;
+		}
+		?>
+		<script>
+		(function () {
+			var done = false;
+			function arm() {
+				if (done) return; done = true;
+				document.querySelectorAll('form.wpcf7-form').forEach(function (f) {
+					var ts = f.querySelector('input[name="h365_ts"]'), h = f.querySelector('input[name="h365_human"]');
+					if (!ts || !h) return;
+					var t = ts.value.split('.')[0];
+					fetch('<?php echo esc_url( rest_url( 'hosts365/v1/human' ) ); ?>?t=' + encodeURIComponent(t), {credentials: 'same-origin'})
+						.then(function (r) { return r.json(); }).then(function (d) { if (d && d.h) h.value = d.h; });
+				});
+			}
+			['pointerdown', 'keydown', 'touchstart', 'focusin'].forEach(function (ev) {
+				document.addEventListener(ev, arm, {once: true, passive: true, capture: true});
+			});
+		})();
+		</script>
+		<?php
+	},
+	50
+);
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'hosts365/v1',
+			'/human',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => function ( $req ) {
+					$t = (int) $req->get_param( 't' );
+					if ( $t < time() - 2 * DAY_IN_SECONDS || $t > time() + 60 ) {
+						return new WP_REST_Response( array( 'h' => '' ), 200 );
+					}
+					$res = new WP_REST_Response( array( 'h' => hosts365_form_sig( 'human' . $t ) ), 200 );
+					$res->header( 'Cache-Control', 'no-store' );
+					return $res;
+				},
+			)
+		);
+	}
 );
