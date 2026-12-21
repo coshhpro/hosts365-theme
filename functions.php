@@ -102,6 +102,8 @@ function hosts365_meta_description() {
 		'web-design-durham'     => 'Web design, online shops and bespoke web apps in County Durham, from a Sedgefield developer you deal with directly. Websites built, hosted and looked after.',
 		'web-design-teesside'   => 'Web design, ecommerce and web apps for Teesside businesses in Middlesbrough, Stockton, Hartlepool and Redcar, built and looked after by Hosts365.',
 		'web-design-darlington' => 'Web design and bespoke web systems for Darlington businesses, from sole traders to transport and engineering firms. Built and looked after by Hosts365.',
+		'wireguard'             => 'WireGuard VPN from Hosts365: fast, modern encryption included with every plan. Download the app for Windows, Mac, iPhone, Android or Fire TV, or use the official WireGuard app.',
+		'vpn-for-business'      => 'A VPN for small businesses, set up for you by Hosts365 in County Durham. Keep logins, email and customer details safe on public Wi-Fi. WireGuard, 96 servers, no logs.',
 		'insights'              => 'Practical guides from Hosts365 on websites, getting found on Google, and compliance software for fleets and engineering sites.',
 	);
 	if ( is_front_page() ) {

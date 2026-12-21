@@ -10,6 +10,11 @@ Clients deal directly with the developer. Contact: phone or WhatsApp 07356 07139
 - [Products](https://hosts365.co.uk/products/): Fleet Halo and Plant Safe compliance software.
 - [Work](https://hosts365.co.uk/work/): Case studies including GBS247 (bespoke ecommerce, Middlesbrough) and Linter Interiors (Wynyard).
 
+## VPN
+- [VPN plans](https://hosts365.co.uk/our-plans/): Hosts365 VPN, monthly, six-month and annual plans. Up to 5 devices, WireGuard, OpenVPN and IKEv2, 96 servers in 58 countries, no logs.
+- [WireGuard VPN](https://hosts365.co.uk/wireguard/): How to connect with WireGuard using the Hosts365 app or the official WireGuard app.
+- [VPN for small business](https://hosts365.co.uk/vpn-for-business/): VPN for small teams, set up and supported locally.
+
 ## Areas covered
 - [Web design County Durham](https://hosts365.co.uk/web-design-durham/)
 - [Web design Teesside](https://hosts365.co.uk/web-design-teesside/)
@@ -18,6 +23,8 @@ Clients deal directly with the developer. Contact: phone or WhatsApp 07356 07139
 ## Insights
 - [What should a DVSA inspection pack include?](https://hosts365.co.uk/dvsa-inspection-pack-checklist/): Checklist for HGV operators preparing for a DVSA maintenance investigation.
 - [Is your website losing enquiries?](https://hosts365.co.uk/website-losing-enquiries-checklist/): Ten quick checks for small business websites.
+
+- [Is public Wi-Fi safe?](https://hosts365.co.uk/is-public-wifi-safe/): The risks of public Wi-Fi and seven habits to stay safe.
 
 ## Company
 - [About](https://hosts365.co.uk/about/)
