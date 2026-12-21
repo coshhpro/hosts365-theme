@@ -485,3 +485,52 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Christmas 2026 VPN sale: 15% off the first payment, applied automatically
+ * (coupon XMAS15, limited to one payment) until the end of Christmas Day.
+ * Everything here switches itself off after the deadline.
+ */
+function hosts365_xmas_sale_on() {
+	return time() < strtotime( '2026-12-26 00:00:00 Europe/London' );
+}
+add_action(
+	'woocommerce_before_calculate_totals',
+	function ( $cart ) {
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			return;
+		}
+		if ( ! hosts365_xmas_sale_on() || ! $cart || $cart->has_discount( 'xmas15' ) ) {
+			return;
+		}
+		static $busy = false;
+		if ( $busy ) {
+			return;
+		}
+		foreach ( $cart->get_cart() as $item ) {
+			if ( in_array( (int) $item['product_id'], array( 21978, 22099, 22102 ), true ) ) {
+				$busy = true;
+				$cart->apply_coupon( 'xmas15' );
+				$busy = false;
+				break;
+			}
+		}
+	},
+	5
+);
+add_filter(
+	'the_content',
+	function ( $content ) {
+		if ( ! hosts365_xmas_sale_on() || ! is_page( array( 'our-plans', 'wireguard', 'vpn-for-business' ) ) || ! in_the_loop() ) {
+			return $content;
+		}
+		$banner = '<div class="h365-xmas alignwide"><span class="h365-xmas__tag">Christmas sale</span>'
+			. '<strong>15% off your first payment on every VPN plan</strong> until Christmas Day. '
+			. 'Monthly <b>£4.24</b> <s>£4.99</s> · 6 months <b>£21.24</b> <s>£24.99</s> · Annual <b>£33.99</b> <s>£39.99</s>. '
+			. 'Applied automatically at checkout.'
+			. ( is_page( 'our-plans' ) ? '' : ' <a href="/our-plans/#plans">Choose a plan →</a>' )
+			. '</div>';
+		return $banner . $content;
+	},
+	20
+);

@@ -226,3 +226,10 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 .single-post .wp-block-post-content h2 { margin-top: 2.25rem; }
 .single-post .wp-block-post-content ul li, .single-post .wp-block-post-content ol li { margin-bottom: 0.4rem; }
 .h365-callout { background: #F8FAFC; border-left: 4px solid #2347E0; border-radius: 10px; padding: 1.1rem 1.35rem; }
+
+/* Christmas VPN sale banner (auto-hides after 25 Dec 2026) */
+.h365-xmas { max-width: 1200px; margin: 1.5rem auto 0; padding: 1rem 1.35rem; border-radius: 14px; background: #0B1424; color: #E2E8F0; font-size: 1rem; line-height: 1.6; box-sizing: border-box; width: calc(100% - 2.5rem); }
+.h365-xmas strong, .h365-xmas b { color: #fff; }
+.h365-xmas s { color: #94A3B8; margin-right: .25rem; }
+.h365-xmas a { color: #7D97FF; font-weight: 600; }
+.h365-xmas__tag { display: inline-block; background: #2347E0; color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .15rem .65rem; margin-right: .6rem; }
