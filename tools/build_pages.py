@@ -18,6 +18,10 @@ IMG = {
     "ps-job": (UP + "PlantSafe-job-sheet-on-tablet.jpg", "PlantSafe job sheet on a tablet"),
     "ps-rec": (UP + "PlantSafe-signed-record.jpg", "A signed and archived service record in PlantSafe"),
     "ps-trend": (UP + "PlantSafe-failure-trends.jpg", "PlantSafe failure trends page with a monthly chart"),
+    "site-r365": (TH("site-roam365.webp"), "The roam365.co.uk travel eSIM store, designed, built and run by Hosts365"),
+    "r365-dest": (TH("roam365-destination.webp"), "A Roam365 destination page with data plans and Unlimited plans for Spain"),
+    "r365-aff": (TH("roam365-affiliates.webp"), "The Roam365 affiliate programme page with tiered commission"),
+    "r365-app": (TH("roam365-app.webp"), "The Roam365 iPhone app: destination search, Unlimited plans and topping up an eSIM"),
 }
 J = lambda o: json.dumps(o, separators=(",", ":"))
 
@@ -50,8 +54,10 @@ def split(left, right, flip=False):
     return out + "</div><!-- /wp:columns -->"
 
 
-def img(key):
+def img(key, cls="h365-shot"):
     src, alt = IMG[key]
+    if cls != "h365-shot":
+        return f'<!-- wp:image {{"sizeSlug":"full","linkDestination":"none","className":"{cls}"}} --><figure class="wp-block-image size-full {cls}"><img src="{src}" alt="{alt}" loading="lazy"/></figure><!-- /wp:image -->'
     return f'<!-- wp:image {{"sizeSlug":"full","linkDestination":"none","className":"h365-shot"}} --><figure class="wp-block-image size-full h365-shot"><img src="{src}" alt="{alt}" loading="lazy"/></figure><!-- /wp:image -->'
 
 
@@ -187,8 +193,8 @@ def product(name, bold, url, lead, feats, who, dark, main_img, gallery, flip):
 
 
 pages["products"] = (
-    hero("Our products", "Compliance software, built from the shop floor up.",
-         "Fleet Halo and Plant Safe are Hosts365 products. Both run in the browser on phones, tablets and PCs, work offline, and come with a 30-day free trial.")
+    hero("Our products", "Products we build and run ourselves.",
+         "Fleet Halo and Plant Safe are compliance platforms that run in the browser on phones, tablets and PCs, work offline and come with a 30-day free trial. Roam365 is our travel eSIM store and iPhone app.")
     + product("Fleet ", "Halo", "https://fleet-halo.co.uk", "HGV maintenance and compliance in one place: every vehicle inspected, every check on record.",
               ["PMI planner by ISO week, with brake test records", "Digital PMI sheets with photos and signatures", "Driver walkaround checks on the phone, offline",
                "Defect tracking, MOT data and recall matching", "Inspection packs ready for DVSA visits"],
@@ -197,6 +203,10 @@ pages["products"] = (
               ["Tablet job sheets with per-machine checklists", "Locked, numbered, signed records as PDF or CSV", "Colour-coded service calendar",
                "Failure trends and repeat-fault flagging", "QR labels and fitter PIN logins"],
               "UK engineering and manufacturing sites working to PUWER, LOLER, ISO 9001 and 45001.", False, "ps-cal", ["ps-job", "ps-rec", "ps-trend"], True)
+    + sec(split(wordmark("Roam", "365", False) + p("Travel eSIMs for UK holidaymakers: data in 217 destinations, delivered in seconds, with an iPhone app for Apple Pay, one-tap install and top-ups.")
+                + ul(["Online store with Stripe, Apple Pay and Google Pay", "iPhone app with live data balance and top-ups", "Customer accounts and an affiliate programme"])
+                + p("<strong>Who it's for:</strong> UK travellers who want to avoid roaming charges and keep their UK number.", s="medium")
+                + btn("See how we built it →", "/work/roam365/"), img("site-r365")), "mist")
     + sec(ndw_band("Also from Hosts365", "Next Day Website: budget websites for local businesses"), "mist")
     + cta("Need something built for your business?", "If our products are close but not quite right, we can build a system around how you work.")
 )
@@ -210,6 +220,7 @@ def case(tag, title, summary, key, link):
 pages["work"] = (
     hero("Work", "Selected projects", "Websites and software we've designed, built and look after, including our own products and the websites that sell them.")
     + sec(grid(
+        case("Our product · Website and iPhone app", "Roam365", "Travel eSIM store for UK holidaymakers: 217 destinations, Stripe and Apple Pay, customer accounts, top-ups, an affiliate programme and an iPhone app.", "site-r365", "/work/roam365/"),
         case("Software · SaaS platform", "Fleet Halo", "HGV maintenance and compliance platform: PMI planning, driver checks, defects and DVSA-ready records for UK fleets.", "fh-real", "/products/"),
         case("Website", "fleet-halo.co.uk", "Fast, search-friendly marketing site with live demo, pricing and free-trial sign-up.", "site-fh", "https://fleet-halo.co.uk"),
         case("Software · SaaS platform", "Plant Safe", "Machinery inspection and maintenance records for engineering sites, with tablet job sheets and audit-ready reports.", "ps-cal", "/products/"),
@@ -219,6 +230,36 @@ pages["work"] = (
     + sec(LYNSEY)
     + cta("Want to be next?", "Tell us about your project and we'll show you what's possible.")
 )
+
+pages["roam365"] = (
+    hero("Our product · Website and iPhone app", "Roam365: a travel eSIM business we built, and run ourselves",
+         "Roam365 sells travel data to UK holidaymakers in 217 destinations. Hosts365 designed and built the whole thing, from the online store and customer accounts to the iPhone app with Apple Pay, and we run it day to day.",
+         ("Visit roam365.co.uk ↗", "https://roam365.co.uk"))
+    + sec(split(eb("The online store") + h(2, "Buy, pay and get your eSIM in under a minute")
+                + p("Customers search for their destination, holiday spots like Tenerife included, pick a plan and pay. Their eSIM is ordered from the network automatically and arrives by email within seconds.")
+                + ul(["217 destinations with prices that update from the supplier every day", "Data plans and Unlimited day-pass plans, with a safety floor so nothing sells below cost",
+                      "Stripe checkout with cards, Apple Pay, Google Pay, PayPal and Klarna", "Destination guides written for UK travellers, built for search"]),
+                img("site-r365")), "mist")
+    + sec(split(eb("The iPhone app") + h(2, "Apple Pay, one-tap install and live data balance")
+                + p("The Roam365 app puts everything in the customer's pocket. It runs on the same system as the website, so prices, orders and accounts are always in step.")
+                + ul(["Pay with Apple Pay and Face ID, without leaving the app", "Install the eSIM on the iPhone in one tap, with no QR code to scan",
+                      "See data left and expiry date, and top up the same eSIM", "Sign in with a code by email, with no password to forget"]),
+                img("r365-app", "h365-plain"), True))
+    + sec(wide(eb("Under the bonnet") + h(2, "What we built behind the scenes")) + grid(
+        card(h(3, "Supplier integration") + small("Orders, eSIM delivery, usage and top-ups run through the network supplier's API, with webhooks and automatic retries so no order gets stuck.")),
+        card(h(3, "Payments") + small("Stripe Checkout on the web and Stripe's native payment sheet in the app, confirmed by webhook and by a second check, so every paid order is fulfilled.")),
+        card(h(3, "Customer accounts") + small("Passwordless sign-in by emailed code. Every past order appears automatically, with a one-tap reinstall and top-ups on the same eSIM.")),
+        card(h(3, "Affiliate programme") + small("Tiered commission from 10% to 25%, private dashboards for partners, ready-made banners and captions, and tracked discount codes.")),
+        card(h(3, "Admin and pricing") + small("A simple back office for orders, refunds, price bands, discount codes and daily backups, with alerts if anything needs attention.")),
+        card(h(3, "Privacy and security") + small("A UK GDPR privacy policy, hashed sign-in codes that expire, sign-in tokens kept in the iPhone's Keychain and in-app account deletion.")),
+        minw="17rem"), "mist")
+    + sec(grid(img("r365-dest"), img("r365-aff"), minw="22rem"))
+    + sec(wide(eb("What this means for you") + h(2, "The same skills, applied to your business")
+               + p("Roam365 shows what we do for clients: an online shop that takes payment, connects to a supplier's systems and runs itself, plus an iPhone app on top. If you need something similar, from ecommerce to a customer app, we can build it and look after it.")
+               + btn("Talk to us about your project →", "/contact/")), "mist")
+    + cta("Got an idea for an app or online service?", "Tell us what you have in mind. You'll hear back from the developer, usually within one working day.")
+)
+
 
 def faq(items):
     out = wide(h(2, "Questions people ask"))
@@ -305,7 +346,7 @@ pages["contact"] = (
                     + small("<strong>Address</strong><br>26 Saddler Drive, Sedgefield, County Durham, TS21 2BF")), minw="28rem"), "mist")
 )
 
-titles = {"business": "Business", "home-personal": "Home &amp; Personal", "products": "Products", "work": "Work", "about": "About", "contact": "Contact", "web-design-durham": "Web design County Durham", "web-design-teesside": "Web design Teesside", "web-design-darlington": "Web design Darlington"}
+titles = {"roam365": "Roam365", "business": "Business", "home-personal": "Home &amp; Personal", "products": "Products", "work": "Work", "about": "About", "contact": "Contact", "web-design-durham": "Web design County Durham", "web-design-teesside": "Web design Teesside", "web-design-darlington": "Web design Darlington"}
 for slug, body in pages.items():
     with open(f"{THEME}/page-{slug}.php", "w") as f:
         f.write(f"<?php\n/**\n * Title: Page: {titles[slug]}\n * Slug: hosts365/page-{slug}\n * Categories: hosts365\n * Inserter: false\n */\n?>\n{body}\n")
@@ -316,12 +357,14 @@ def band_card(name, bold, lead, feats, url, key):
                 + f'<!-- wp:paragraph --><p><a href="{url}" style="color:#FFFFFF"><strong>Visit {url[8:]} ↗</strong></a></p><!-- /wp:paragraph -->')
 
 band = sec(wide(eb("Our products") + h(2, "We don't just build software for clients. We run our own.", True)
-                + p("Fleet Halo and Plant Safe came out of hands-on health, safety and compliance work. Both are live subscription web platforms used by UK businesses, built with the same skills we bring to your project.", "line"))
+                + p("Fleet Halo and Plant Safe came out of hands-on health, safety and compliance work, and Roam365 sells travel data to UK holidaymakers through its website and iPhone app. All three are live, built with the same skills we bring to your project.", "line"))
            + grid(band_card("Fleet ", "Halo", "HGV maintenance and compliance for UK hauliers, own-account fleets and garages.",
                             ["PMI planner with brake test records", "Driver walkaround checks that work offline", "Defect tracking and DVSA inspection packs"], "https://fleet-halo.co.uk", "fh-real"),
                   band_card("Plant", "Safe", "Inspection and maintenance records for UK engineering and manufacturing sites.",
                             ["Tablet job sheets for PUWER, LOLER and pressure systems", "Locked, signed records ready for ISO audits", "Service calendar and repeat-fault reporting"], "https://plant-safe.co.uk", "ps-cal"),
-                  minw="22rem"), "midnight")
+                  band_card("Roam", "365", "Travel eSIMs for UK holidaymakers, with an iPhone app and Apple Pay.",
+                            ["Data in 217 destinations, delivered in seconds", "iPhone app with one-tap install and top-ups", "Stripe, Apple Pay and an affiliate programme"], "https://roam365.co.uk", "site-r365"),
+                  minw="20rem"), "midnight")
 with open(f"{THEME}/products.php", "w") as f:
     f.write("<?php\n/**\n * Title: Our products band\n * Slug: hosts365/products\n * Categories: hosts365\n */\n?>\n" + band + "\n")
 print("built")

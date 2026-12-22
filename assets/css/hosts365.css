@@ -233,3 +233,7 @@ figure.h365-shot img { display: block; width: 100%; height: auto; border-radius:
 .h365-xmas s { color: #94A3B8; margin-right: .25rem; }
 .h365-xmas a { color: #7D97FF; font-weight: 600; }
 .h365-xmas__tag { display: inline-block; background: #2347E0; color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .15rem .65rem; margin-right: .6rem; }
+
+/* Transparent product renders (e.g. Roam365 app phones): no browser frame */
+figure.h365-plain { margin: 0; }
+figure.h365-plain img { display: block; width: 100%; height: auto; border: 0; }

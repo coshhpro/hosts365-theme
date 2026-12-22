@@ -90,11 +90,12 @@ add_filter( 'login_headertext', fn() => 'Hosts365' );
  */
 function hosts365_meta_description() {
 	$map = array(
-		''              => 'Hosts365 builds websites, web apps and bespoke systems for businesses and individuals across the North East, including Fleet Halo and Plant Safe.',
+		''              => 'Hosts365 builds websites, web apps and bespoke systems for businesses and individuals across the North East, including Fleet Halo, Plant Safe and Roam365.',
 		'business'      => 'Websites, web apps and bespoke systems for businesses: designed, built and supported by Hosts365 in County Durham.',
 		'home-personal' => 'Websites and online help for individuals, clubs and small projects, from a local North East web developer.',
-		'products'      => 'Fleet Halo and Plant Safe: software from Hosts365 for fleet compliance, plant inspections and maintenance records.',
-		'work'          => 'Recent Hosts365 projects, including Fleet Halo, Plant Safe and Linter Interiors.',
+		'products'      => 'Products built and run by Hosts365: Fleet Halo and Plant Safe compliance software, and Roam365 travel eSIMs with an iPhone app.',
+		'roam365'       => 'Roam365 case study: a travel eSIM store and iPhone app with Apple Pay, customer accounts, top-ups and an affiliate programme, designed, built and run by Hosts365.',
+		'work'          => 'Recent Hosts365 projects, including Roam365, Fleet Halo, Plant Safe, GBS247 and Linter Interiors.',
 		'about'         => 'About Hosts365 Web Services Limited, a web development company based in Sedgefield, County Durham.',
 		'contact'       => 'Start a project with Hosts365. Call 07356 071397 or email admin@hosts365.co.uk.',
 		'our-plans'     => 'Hosts365 VPN plans: monthly, six-month and annual subscriptions with servers in dozens of countries.',
@@ -156,7 +157,7 @@ add_action(
 				),
 				'areaServed'  => array( 'North East England', 'United Kingdom' ),
 				'identifier'  => array( '@type' => 'PropertyValue', 'propertyID' => 'Companies House', 'value' => '13180746' ),
-				'sameAs'      => array( 'https://fleet-halo.co.uk', 'https://plant-safe.co.uk' ),
+				'sameAs'      => array( 'https://fleet-halo.co.uk', 'https://plant-safe.co.uk', 'https://roam365.co.uk' ),
 			);
 			echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 		}

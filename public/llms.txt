@@ -1,14 +1,15 @@
 # Hosts365
 
-> Hosts365 Web Services Limited is a UK web development company based in Sedgefield, County Durham. It designs, builds, hosts and maintains websites, online shops and bespoke web applications for businesses across County Durham, Teesside, Darlington and the wider UK, and makes its own compliance software: Fleet Halo (HGV fleet maintenance and DVSA compliance) and Plant Safe (machinery inspection and maintenance records).
+> Hosts365 Web Services Limited is a UK web development company based in Sedgefield, County Durham. It designs, builds, hosts and maintains websites, online shops and bespoke web applications for businesses across County Durham, Teesside, Darlington and the wider UK, and makes and runs its own products: Fleet Halo (HGV fleet maintenance and DVSA compliance), Plant Safe (machinery inspection and maintenance records) and Roam365 (travel eSIMs for UK travellers, with an iPhone app).
 
 Clients deal directly with the developer. Contact: phone or WhatsApp 07356 071397, or the enquiry form at https://hosts365.co.uk/contact/. Sister service Next Day Website (https://nextdaywebsite.co.uk) builds simple, budget websites for small local businesses, live within 24 hours.
 
 ## Services
 - [Business websites and web apps](https://hosts365.co.uk/business/): Websites, ecommerce, bespoke web systems, UK hosting and ongoing support for businesses.
 - [Home and personal](https://hosts365.co.uk/home-personal/): Websites for individuals, sole traders and small businesses.
-- [Products](https://hosts365.co.uk/products/): Fleet Halo and Plant Safe compliance software.
-- [Work](https://hosts365.co.uk/work/): Case studies including GBS247 (bespoke ecommerce, Middlesbrough) and Linter Interiors (Wynyard).
+- [Products](https://hosts365.co.uk/products/): Fleet Halo and Plant Safe compliance software, and Roam365 travel eSIMs.
+- [Roam365 case study](https://hosts365.co.uk/work/roam365/): Travel eSIM store and iPhone app (https://roam365.co.uk) with Stripe and Apple Pay, customer accounts, top-ups and an affiliate programme, designed, built and run by Hosts365.
+- [Work](https://hosts365.co.uk/work/): Case studies including Roam365, GBS247 (bespoke ecommerce, Middlesbrough) and Linter Interiors (Wynyard).
 
 ## VPN
 - [VPN plans](https://hosts365.co.uk/our-plans/): Hosts365 VPN, monthly, six-month and annual plans. Up to 5 devices, WireGuard, OpenVPN and IKEv2, 96 servers in 58 countries, no logs.
